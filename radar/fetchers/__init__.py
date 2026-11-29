@@ -10,6 +10,7 @@ from .checkpoint import CheckPoint
 from .comeet import Comeet
 from .eightfold import Eightfold
 from .elad import Elad
+from .adam import Adam
 from .elbit import Elbit
 from .rss import Rss
 from .greenhouse import Greenhouse
@@ -39,6 +40,7 @@ FETCHERS = {
     "eightfold": Eightfold,
     "checkpoint": CheckPoint,
     "elad": Elad,
+    "adam": Adam,
     "wordpress": WordPress,
     "manatal": Manatal,
     "htmllinks": HtmlLinks,

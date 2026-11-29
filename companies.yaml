@@ -353,3 +353,4 @@
 - {name: "Glow", domain: glow.security, cat: cyber, tier: 2, ats: ashby, token: glow}   # endpoint security, Tel Aviv; domain unverified; added 2026-11-29
 - {name: "1Password (Apono)", domain: 1password.com, cat: cyber, tier: 2, ats: ashby, token: 1password}   # Apono R&D in Tel Aviv; added 2026-11-29
 - {name: "Tomax Think Academy", domain: tomax.co.il, cat: tech, tier: 2, ats: workable, token: tomax}   # Kfar Monash / Sarid; domain unverified; added 2026-11-29
+- {name: "Yael Group", domain: yaelgroup.com, cat: staffing, tier: 2, ats: adam, list_url: "https://yaelgroup.com/jobs/"}   # staffing (government and public sector IT); all ~330 jobs on one page. Added 2026-11-29

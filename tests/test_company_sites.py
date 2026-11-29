@@ -2,6 +2,7 @@ import unittest
 from urllib.parse import urlencode
 
 from radar.config import load_config
+from radar.fetchers.adam import Adam
 from radar.fetchers.amazon import Amazon
 from radar.fetchers.checkpoint import CheckPoint
 from radar.fetchers.eightfold import Eightfold
@@ -140,6 +141,21 @@ class TestCompanySites(unittest.TestCase):
         [j] = HtmlLinks(http).list_jobs(c)
         self.assertEqual((j.job_id, j.title, j.url), ("data-dev", "Data Developer", "https://mv.com/jobs/data-dev"))
         self.assertEqual(HtmlLinks(http).enrich(j, c).description, "3+ years of experience with SQL")
+
+    def test_adam_job_items(self):
+        # Yael Group: every job on one page; the job's URL is only in the share button's data-copy
+        card = ('<div class="job_item" data-title="{t}"><div class="job_header"><h3 class="job_title">{t}</h3>'
+                '<button class="share_link" data-copy="https://y.com/jobs/{k}/{n}/"></button></div>'
+                '<div class="col-md-8 job_description"><p>דרישות התפקיד</p><ul><li>השכלה רלוונטית</li></ul></div>'
+                '<div class="more_info"><strong>מידע נוסף</strong><span>אזור : ירושלים יו"ש</span><span>מיקום : ירושלים</span>'
+                '<span>תאריך פרסום : 29/11/2026</span><span>סוג משרה : משרה מלאה</span></div></div>')
+        page = card.format(t="מפתח/ת תוכנה גוניור", k="order", n=26154) + card.format(t="מפתח/ת Backend", k="korn_order", n=16934)
+        c = {"id": "y", "name": "Yael Group", "list_url": "https://y.com/jobs/"}
+        a, b = Adam(FakeHttp({"y.com/jobs/": page})).list_jobs(c)
+        self.assertEqual((a.job_id, a.title, a.url), ("26154", "מפתח/ת תוכנה גוניור", "https://y.com/jobs/order/26154/"))
+        self.assertEqual((a.location, a.posted_at.date().isoformat(), a.employment), ('ירושלים, ירושלים יו"ש, Israel', "2026-11-29", "משרה מלאה"))
+        self.assertIn("השכלה רלוונטית", a.description)
+        self.assertEqual(b.job_id, "korn_order-16934")
 
     def test_htmllinks_more_pages_and_title_strip(self):
         # Quality AI (SuccessFactors search, 25 per page): later pages are read too; a missing one ends the list
