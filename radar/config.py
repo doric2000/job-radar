@@ -84,6 +84,8 @@ DEFAULTS: dict = {
             r"בודק[./]?ת?\s+(תוכנה|אוטומציה)", r"אינטגרציי?ת\s+תוכנה", r"אוטומציה\s+(qa|בדיקות)", r"\bsecops\b", r"\bfde\b", r"forward[\s-]deployed",
             # "SQA Engineer" (VB Spine, Nov 2026: software quality assurance)
             r"\bsqa\b",
+            # "מהנדס/ת בדיקות תוכנה / אוטומטיות" (Yael Group, Nov 2026: software test engineer); "בדיקות ושילובים" stays out
+            r"מהנדס[./]?ת?\s+בדיקות\s+(תוכנה|אוטומטיות|אוטומציה)",
         ],
         "role_exclude": [
             r"\bsales\b", r"account\s+(executive|manager)", r"marketing", r"recruit", r"talent\s+acqui",

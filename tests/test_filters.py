@@ -524,6 +524,13 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         for t in ["תוכניתן/ית ממשקים", "Test Development Engineer - Israel"]:
             self.assertTrue(self.c.stage1(J(t)).accept, t)
 
+    def test_hebrew_software_test_engineer_titles(self):
+        for t in ["(16122) מהנדס/ת בדיקות תוכנה", "(17048) מהנדס/ת בדיקות אוטומטיות", "מהנדסת בדיקות אוטומציה"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+        # system/hardware test-and-integration engineers stay out
+        for t in ["(16036) מהנדס/ת בדיקות ושילובים", "הנדסאי אלקטרוניקה - בדיקות חשמליות"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+
     def test_soc_chip_validation_excluded(self):
         self.assertFalse(self.c.stage1(J("SOC Functional Validation Engineer")).accept)
         for t in ["SOC Analyst", "SOC Automation Engineer", "Junior SOC Analyst Tier 1"]:
