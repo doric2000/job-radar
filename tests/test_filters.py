@@ -92,6 +92,20 @@ class TestHebrewYearsAndRequirements(unittest.TestCase):
         self.assertEqual(v.tier, "A")
         self.assertEqual(extract_experience("3+ years of Python or Go experience")[0], 3)
 
+    def test_alternatively_path_does_not_raise_requirement(self):
+        # abra "Application Security Engineer" (Dec 2026): degree + 2 years, or 3 years without a degree
+        text = ("Education\nThe candidate must meet one of the following options:\n"
+                "• Academic degree or Practical Engineering diploma with an emphasis on IT/Technology, plus at least "
+                "2 years of experience in Information Security.\n"
+                "• Professional course in Information Security, plus at least 2 years of experience in Information Security.\n"
+                "• Alternatively, at least 3 years of professional experience in Information Security.")
+        self.assertEqual(extract_experience(text)[0], 2)
+        # an alternative path alone still counts
+        self.assertEqual(extract_experience("BSc in CS.\nAlternatively, 4+ years of backend experience.")[0], 4)
+        self.assertEqual(extract_experience("תואר במדעי המחשב ושנתיים ניסיון בפיתוח.\nלחילופין, 4 שנות ניסיון בפיתוח.")[0], 2)
+        # the main path still rejects
+        self.assertEqual(extract_experience("5+ years of Java experience.\nAlternatively, 8 years of experience.")[0], 5)
+
     def test_summary_prefers_role_section_and_skips_marketing(self):
         desc = ("Acme is a leading provider of cloud security.\nAbout the role:\nBuild detection pipelines in Python\n"
                 "Own services end to end\nRequirements:\n- BSc in CS")

@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 26
+FILTERS_VERSION = 27
+# v27: an "Alternatively, N years" path (for candidates without the degree) no longer raises the requirement
 # v25: Hebrew "תוכניתן/ית" and "Test Development Engineer" titles; "SOC <word> Validation" (chip) excluded
 # v24: "SQA Engineer" titles; Hebrew cyber-risk-management (GRC) titles excluded
 # v23: "Fronted Engineer" (typo) titles; learning-content developers ("מפתח/ת למידה") excluded
@@ -35,7 +36,7 @@ FILTERS_VERSION = 26
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"^title not in role families$|^role excluded: (mobile|android|ios)$|^student/part-time position$"
+RECHECK_NOTES = r"^requires 3\+ years$"
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 
@@ -246,6 +247,9 @@ _MANDATORY = re.compile(r"\bmust\b|\brequired\b|mandatory|חובה", re.I | re.U
 _GRAD_ALTERNATIVE = re.compile(
     r"\bor\b[^.;]{0,50}\b(?:graduates?|students?|bootcamp|side[\s-]projects|personal\s+projects|equivalent\s+(?:academic|projects?))\b"
     r"|או\s+(?:בוגר|סטודנט|ניסיון\s+(?:אקדמי|בפרויקטים|אישי))", re.I | re.U)
+# a sentence that offers another way in, after the main path: "Alternatively, at least 3 years of professional
+# experience in Information Security" (abra AppSec, Dec 2026: degree + 2 years, or 3 years without a degree)
+_ALT_PATH = re.compile(r"^\W*(?:alternatively|or\s+alternatively|לחילופין|לחלופין|או\s+לח[י]?לופין)\b", re.I | re.U)
 # a clause that is nothing but "an advantage" / "a plus" / "יתרון"
 _BARE_OPTIONAL = re.compile(
     r"^(?:(?:is|are|will\s+be|would\s+be)\s+)?(?:an?\s+)?(?:big\s+|strong\s+)?(?:advantage|plus|bonus|preferred|desirable|nice\s+to\s+have)$"
@@ -285,7 +289,9 @@ def extract_experience(text: str) -> tuple[Optional[int], str, list]:
         return None, "", []
     required: list = []
     optional: list = []
+    alternative: list = []  # years in an "Alternatively, ..." path; counted only when nothing else is required
     best_snip = ""
+    alt_snip = ""
     mode = "req"
     for raw in text.splitlines():
         line = raw.strip(" \t•-–*·")
@@ -321,10 +327,16 @@ def extract_experience(text: str) -> tuple[Optional[int], str, list]:
             found = [(a, opt) for a, opt in found if a <= MAX_PLAUSIBLE_YEARS]
             optional.extend(a for a, opt in found if opt)
             req_here = [a for a, opt in found if not opt]
+            if req_here and _ALT_PATH.search(sent):
+                alternative.extend(req_here)
+                alt_snip = alt_snip or sent.strip()[:220]
+                continue
             if req_here:
                 required.extend(req_here)
                 if not best_snip or max(req_here) >= max(required):
                     best_snip = sent.strip()[:220]
+    if not required and alternative:
+        return min(alternative), alt_snip, optional
     return (max(required) if required else None), best_snip, optional
 
 
