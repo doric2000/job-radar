@@ -550,6 +550,13 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         for t in ["SOC Analyst", "SOC Automation Engineer", "Junior SOC Analyst Tier 1"]:
             self.assertTrue(self.c.stage1(J(t)).accept, t)
 
+    def test_go_titles_and_vc_excluded(self):
+        for t in ["Go Engineer", "Junior Go Developer", "GoLang Backend Developer"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+        for t in ["Team8– AI-Native VC Associate, Cybersecurity & AI Infrastructure", "Venture Capital Analyst - Cyber"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+        self.assertFalse(self.c.stage1(J("Go-To-Market Engineer")).accept)
+
     def test_fronted_typo_title(self):
         self.assertTrue(self.c.stage1(J("Fronted Engineer – AI Datacenter Orchestration Platform")).accept)
 

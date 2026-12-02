@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 27
+FILTERS_VERSION = 28
+# v28: "Go Engineer/Developer" titles; venture-capital ("VC Associate") titles excluded
 # v27: an "Alternatively, N years" path (for candidates without the degree) no longer raises the requirement
 # v25: Hebrew "תוכניתן/ית" and "Test Development Engineer" titles; "SOC <word> Validation" (chip) excluded
 # v24: "SQA Engineer" titles; Hebrew cyber-risk-management (GRC) titles excluded
@@ -36,7 +37,7 @@ FILTERS_VERSION = 27
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"^requires 3\+ years$"
+RECHECK_NOTES = r"^title not in role families$"
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 

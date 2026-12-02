@@ -39,6 +39,8 @@ DEFAULTS: dict = {
             # "Fronted Engineer" (typo for Frontend: "Fronted Engineer – AI Datacenter Orchestration Platform", Nov 2026)
             r"\bfronted\s+(engineer|developer)",
             r"front[\s-]?end", r"\breact\b", r"\bangular\b", r"\bvue(\.?js)?\b", r"web\s+(developer|engineer)",
+            # "Go Engineer" (Gotfriends backend, Dec 2026): the language named without "lang"
+            r"\bgo(?:\s*lang)?\s+(?:backend\s+)?(?:engineer|developer)\b",
             r"\bc\+\+", r"\bgolang\b", r"\brust\b", r"\bpython\b", r"\bjava\b", r"\.net\b", r"\bnode(\.?js)?\b",
             # software integration / implementation (incl. AI solutions); hardware integrators are excluded below
             r"integration\s+(engineer|specialist|developer|consultant)",
@@ -138,6 +140,9 @@ DEFAULTS: dict = {
             # Hebrew cyber risk management / policy (GRC): Peak Innovation "איש/ת ניהול סיכוני סייבר ואבטחת מידע" 👎
             r"ניהול\s+סיכונ", r"סיכוני\s+סייבר",
             r"^(?!.*junior).*\bmid[\s-]?level",
+            # venture-capital investment roles (Team8 "AI-Native VC Associate, Cybersecurity & AI Infrastructure",
+            # Dec 2026: passed on "cyber"); "VC++" is not excluded
+            r"\bvc\b(?!\+)", r"venture\s+(capital|partner|associate)",
             # coordination / project-management roles (CYE "Cybersecurity Project Coordinator" 👎, Nov 2026)
             r"\bcoordinator\b", r"project\s+management",
             # customer-experience operations (Lupa "CX Operations & AI Automation Specialist" 👎, Nov 2026)
