@@ -257,6 +257,11 @@ class TestClassifier(unittest.TestCase):
             self.assertTrue(self.c.stage1(J(t)).accept, t)
         qa = "QA of medical devices under FDA and ISO 13485 regulations, CAPA and validation protocols."
         self.assertFalse(self.c.classify(J("Quality Assurance Engineer", desc=qa)).accept)
+        # Hebrew QA title for a medical-device QMS role (MedDev Soft, Dec 2026); software QA in Hebrew still passes
+        qms = ("Maintaining the ISO 13485 QMS for medical device manufacturers. "
+               "Understanding of QMS fundamentals: document control, CAPA, internal audits. Junior level.")
+        self.assertFalse(self.c.classify(J("ג'וניור/ית אבטחת איכות (QMS / ISMS)", desc=qms)).accept)
+        self.assertTrue(self.c.classify(J("ג'וניור/ית אבטחת איכות תוכנה", desc="בדיקות תוכנה ואוטומציה ב-Python, Selenium ו-CI/CD.")).accept)
 
     def test_research_analyst_needs_a_security_description(self):
         sec = "Join our research group in an entry-level role to investigate emerging threats in cloud security."

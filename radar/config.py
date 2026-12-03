@@ -206,7 +206,10 @@ DEFAULTS: dict = {
                                    r"סייבר", r"אבטחת\s+מידע"],
         # defense "System Engineer" is usually multidisciplinary hardware systems engineering
         "hardware_check_titles": [r"integrat", r"implementation", r"\bqa\b", r"quality\s+assurance", r"test", r"validation", r"verification",
-                                  r"\bsystems?\s+engineer"],
+                                  r"\bsystems?\s+engineer",
+                                  # Hebrew "אבטחת איכות" (QA) passes on "אבטחת": MedDev Soft "ג'וניור/ית אבטחת איכות (QMS / ISMS)"
+                                  # (ISO 13485 QMS for medical devices, Dec 2026) is product quality, not software
+                                  r"אבטחת\s+איכות", r"\bqms\b"],
         # When a posting states no years, senior wording still gives it away (Clover Security's "Security
         # Researcher": "strong ... expertise", "a track record of owning research end-to-end"). At least
         # `senior_desc_threshold` distinct phrases reject the job; measured on 38 alerts, no 👍 job scored 3+.
