@@ -610,3 +610,12 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
     def test_remote_without_country_still_ok(self):
         from radar.filters import classify_location
         self.assertEqual(classify_location(J("Dev", loc="Remote", remote=True), load_config(None))[0], "remote")
+
+    def test_remote_in_any_named_place_rejected(self):
+        # Zscaler "Information Security Engineer": "Remote - Costa Rica" (no country list can name every place)
+        from radar.filters import classify_location
+        cfg = load_config(None)
+        for loc in ["Remote - Costa Rica", "Remote, Cyprus", "Lisbon (Remote)", "Remote - Singapore"]:
+            self.assertEqual(classify_location(J("Dev", loc=loc), cfg)[0], "", loc)
+        for loc in ["Remote", "Remote (EMEA)", "Remote - Worldwide", "Fully Remote / Hybrid", "Remote, Israel", "Remote-first"]:
+            self.assertNotEqual(classify_location(J("Dev", loc=loc), cfg)[0], "", loc)

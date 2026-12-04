@@ -77,7 +77,15 @@ FOREIGN_LOC_TERMS = re.compile(
     r"germany|france|spain|italy|portugal|netherlands|ireland|united\s+kingdom|uk|usa|u\.s\.a?\.|united\s+states|canada)\b",
     re.I | re.U,
 )
-RELOCATION_TERMS = re.compile(r"relocat|visa\s+sponsor|sponsorship|work\s+permit|רילוקיישן|רילוקיישן", re.I | re.U)
+# Words a remote job's location may hold besides "Remote" without naming a place. Anything else left over is a
+# place outside Israel ("Remote - Costa Rica", Zscaler, Dec 2026: the country list above cannot name them all)
+REMOTE_NEUTRAL_TERMS = re.compile(
+    r"\b(fully|full|partially|hybrid|full[\s-]?time|part[\s-]?time|home|based|first|friendly|only|office|position|role|job|work|"
+    r"emea|europe|eu|worldwide|global(ly)?|international|multiple\s+locations?|locations?|other|any|"
+    r"or|and|in|the|of|from|within|team)\b",
+    re.I | re.U,
+)
+RELOCATION_TERMS =re.compile(r"relocat|visa\s+sponsor|sponsorship|work\s+permit|רילוקיישן|רילוקיישן", re.I | re.U)
 
 
 def classify_location(job: Job, cfg: dict) -> tuple[str, list]:
@@ -94,7 +102,8 @@ def classify_location(job: Job, cfg: dict) -> tuple[str, list]:
     if is_israel and lc["israel"]:
         return "israel", warnings
     if is_remote and lc["remote"]:
-        if FOREIGN_LOC_TERMS.search(loc):
+        rest = re.sub(r"[\W\d_]+", " ", REMOTE_NEUTRAL_TERMS.sub(" ", REMOTE_TERMS.sub(" ", loc))).strip()
+        if FOREIGN_LOC_TERMS.search(loc) or rest:
             return "", [f"remote in another country: {loc.strip()[:40]}"]
         scope_text = f"{loc} {desc_head[:400]}"
         hit = _any(remote_rx, scope_text)
