@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 28
+FILTERS_VERSION = 29
+# v29: LinkedIn template spam ("📢 NOW HIRING ... 💰 Salary: ₪") rejected
 # v28: "Go Engineer/Developer" titles; venture-capital ("VC Associate") titles excluded
 # v27: an "Alternatively, N years" path (for candidates without the degree) no longer raises the requirement
 # v25: Hebrew "תוכניתן/ית" and "Test Development Engineer" titles; "SOC <word> Validation" (chip) excluded
@@ -370,6 +371,7 @@ class Classifier:
         self.senior_desc = _compile(m["senior_desc_signals"])
         self.experienced_intro = _compile(m["experienced_intro_signals"])
         self.freelance = _compile(m["freelance_signals"])
+        self.spam = _compile(m.get("spam_signals") or [])
         self.max_years = int(m["max_years_accept"])
         self.company_exc = _compile(m.get("company_exclude", []))
 
@@ -443,6 +445,9 @@ class Classifier:
                 v.accept, v.reject_reason = False, "hardware/electronics role"
                 return v
 
+        if (hit := _any(self.spam, desc)):
+            v.accept, v.reject_reason = False, f"spam template: {hit}"[:60]
+            return v
         if (hit := _any(self.freelance, t + "\n" + desc)):
             v.accept, v.reject_reason = False, f"freelance: {hit}"
             return v

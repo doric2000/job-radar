@@ -234,6 +234,10 @@ DEFAULTS: dict = {
         ],
         # freelance / hourly consulting is not a job; "contract role" stays (two liked Alignerr roles were contracts)
         "freelance_signals": [r"\bfreelance(r)?\b", r"פרילנס"],  # checked in the title and the description
+        # Template spam on LinkedIn (Dec 2026): unrelated foreign pages ("RoadShow Chile", "Chile Business Apartments",
+        # "DAMA Malta", "ACME Chile") post generic Israeli jobs as "📢 NOW HIRING: ...! ... 💰 Salary: ₪18,000–₪27,000 / Month".
+        # Checked in the description; real postings don't use this emoji header / salary line
+        "spam_signals": [r"📢\s*(?:now|we(?:'|’)?re)\s+hiring", r"💰\s*salary\s*:"],
         # Adjacent fields: excluded only when the title names no core development role, so
         # "Software developer and DevOps engineer" passes while "DevOps Engineer" does not.
         "role_exclude_soft": [

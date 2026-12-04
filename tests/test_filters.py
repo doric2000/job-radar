@@ -138,6 +138,18 @@ class TestClassifier(unittest.TestCase):
         self.assertTrue(v.accept, v.reject_reason)
         self.assertEqual(v.tier, "A")
 
+    def test_linkedin_template_spam(self):
+        cfg = load_config(None)
+        cfg["match"]["include_unspecified_experience"] = True
+        c = Classifier(cfg)
+        spam = ("📢 NOW HIRING: SOFTWARE ENGINEER! 💻 Develop Smart Technologies.\n📍 Location: Israel 💰 Salary: ₪18,000–₪27,000 / Month\n"
+                "Requirements: Bachelor's degree in Computer Science. Knowledge of Python, Java.")
+        v = c.classify(J("Software Engineer", desc=spam))
+        self.assertFalse(v.accept)
+        self.assertTrue(v.reject_reason.startswith("spam template"), v.reject_reason)
+        v = c.classify(J("Software Engineer", desc="We're hiring! Join our backend team.\nRequirements: BSc in Computer Science, Python."))
+        self.assertTrue(v.accept, v.reject_reason)
+
     def test_experienced_intro_and_freelance(self):
         cfg = load_config(None)
         cfg["match"]["include_unspecified_experience"] = True
