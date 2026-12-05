@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 29
+FILTERS_VERSION = 30
+# v30: Hebrew years without "ניסיון" ("לפחות 4 שנים כמפתח") and the short spelling "נסיון" count as required years
 # v29: LinkedIn template spam ("📢 NOW HIRING ... 💰 Salary: ₪") rejected
 # v28: "Go Engineer/Developer" titles; venture-capital ("VC Associate") titles excluded
 # v27: an "Alternatively, N years" path (for candidates without the degree) no longer raises the requirement
@@ -139,16 +140,24 @@ _HE_NUM = r"\d{1,2}|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עש�
 _HE_QUAL = r"(?:(?:מעל|לפחות|מינימום|יותר\s+מ[-־]?|כ[-־]?|בן|בת)\s*)*"
 # adjectives between "ניסיון" and the number: "ניסיון מוכח של כ-5 שנים", "ניסיון מעשי של 3 שנים"
 _HE_ADJ = r"(?:(?:מוכח|מעשי|רלוונטי|קודם|מקצועי|תעסוקתי|טכני)\s+)*"
+# what follows "N שנים" when it is a requirement without the word "ניסיון" (not "20 שנים בשוק")
+_HE_ROLE = r"(?:עבודה|פיתוח|כ[א-ת]|ב(?:פיתוח|תחום|תפקיד|עבודה|ניהול|בדיקות|הובלת|כתיבת|אבטחת|תכנות))"
 _HE_YEARS = re.compile(
-    rf"(?:(?P<a>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<b>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה)(?:\s+של)?\s*ניסיון)"
-    rf"|(?:ניסיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<c>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<d>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה))"
+    rf"(?:(?P<a>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<b>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה)(?:\s+של)?\s*ני?סיון)"
+    rf"|(?:ני?סיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<c>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<d>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה))"
     rf"|(?:(?:מעל|לפחות|מינימום|יותר\s+מ[-־]?)\s*(?P<e>{_HE_NUM})\s*\+?\s*(?:שנות|שנים))"
-    rf"|(?:ניסיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<w2>שנתיים|שנה)(?=\s|$|[.,;]))"
-    r"|(?P<w>שנתיים|שנת|שנה)\s*ניסיון",
+    rf"|(?:ני?סיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<w2>שנתיים|שנה)(?=\s|$|[.,;]))"
+    r"|(?P<w>שנתיים|שנת|שנה)\s*ני?סיון"
+    # "4 שנים כמפתח", "3 שנים בפיתוח": the role or field stands in for "ניסיון"
+    rf"|(?:(?P<f>{_HE_NUM})\s*\+?\s*(?:שנים|שנות)\s+{_HE_ROLE})",
     re.U,
 )
 _EXP_CONTEXT = re.compile(
-    r"experience|exp\.|ניסיון|hands[\s-]?on|background|proven|track\s+record|working\s+(?:with|as|in)|"
+    r"experience|exp\.|ני?סיון|ותק|hands[\s-]?on|"
+    # Hebrew years with the role or field instead of "ניסיון": "לפחות 4 שנים כמפתח/ תוכנה" (Yael Group, Dec 2026),
+    # "3 שנים בפיתוח", "2 שנות עבודה"
+    rf"(?:{_HE_NUM})\s*\+?\s*(?:שנים|שנות)\s+{_HE_ROLE}|"
+    r"background|proven|track\s+record|working\s+(?:with|as|in)|"
     r"developing|development|building|professional|worked|work\s+in|in\s+(?:a\s+)?(?:role|field|position)|"
     # "3+ years in", and ranges / "yrs": CommIT's "3–5 yrs in security operations"
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:of|in)\s+(?!business\b|the\s+(?:market|business)\b)|"
@@ -257,7 +266,7 @@ _MANDATORY = re.compile(r"\bmust\b|\brequired\b|mandatory|חובה", re.I | re.U
 # "At least 3 years of backend experience, or a strong graduate with serious side projects" (Flytrex)
 _GRAD_ALTERNATIVE = re.compile(
     r"\bor\b[^.;]{0,50}\b(?:graduates?|students?|bootcamp|side[\s-]projects|personal\s+projects|equivalent\s+(?:academic|projects?))\b"
-    r"|או\s+(?:בוגר|סטודנט|ניסיון\s+(?:אקדמי|בפרויקטים|אישי))", re.I | re.U)
+    r"|או\s+(?:בוגר|סטודנט|ני?סיון\s+(?:אקדמי|בפרויקטים|אישי))", re.I | re.U)
 # a sentence that offers another way in, after the main path: "Alternatively, at least 3 years of professional
 # experience in Information Security" (abra AppSec, Dec 2026: degree + 2 years, or 3 years without a degree)
 _ALT_PATH = re.compile(r"^\W*(?:alternatively|or\s+alternatively|לחילופין|לחלופין|או\s+לח[י]?לופין)\b", re.I | re.U)
@@ -331,7 +340,7 @@ def extract_experience(text: str) -> tuple[Optional[int], str, list]:
                 found.append((a, _is_optional(sent, m.start(), mode)))
             for m in _HE_YEARS.finditer(sent):
                 w = m.group("w") or m.group("w2")
-                a = (2 if w == "שנתיים" else 1) if w else _num(m.group("a") or m.group("c") or m.group("e"))
+                a = (2 if w == "שנתיים" else 1) if w else _num(m.group("a") or m.group("c") or m.group("e") or m.group("f"))
                 if a is not None:
                     found.append((a, _is_optional(sent, m.start(), mode)))
             # company history, not a requirement: KLA's "With over 40 years of ... experience, chipmakers ..."

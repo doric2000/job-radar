@@ -19,6 +19,15 @@ class TestExperience(unittest.TestCase):
         self.assertEqual(extract_experience("ניסיון מוכח של מעל 3 שנים בפיתוח תוכנה – חובה.")[0], 3)
         self.assertEqual(extract_experience("ניסיון מעשי של לפחות 4 שנים בפיתוח Java")[0], 4)
 
+    def test_hebrew_years_with_role_or_short_spelling(self):
+        # Yael Group, Dec 2026: no "ניסיון" at all, and the short spelling "נסיון"
+        text = "דרישות התפקיד\n• לפחות 4 שנים כמפתח/ תוכנה\n• לפחות שנתיים ניסיון בפיתוח Frontend"
+        self.assertEqual(extract_experience(text)[0], 4)
+        self.assertEqual(extract_experience("• 4 שנות נסיון לפחות בפיתוח תוכנה")[0], 4)
+        self.assertEqual(extract_experience("• 3 שנים בפיתוח צד שרת")[0], 3)
+        # a "days a year" line is not a requirement
+        self.assertIsNone(extract_experience("• מערכת זמינה 24/7, 365 ימים בשנה.")[0])
+
     def test_company_history_is_not_a_requirement(self):
         text = ("With over 40 years of semiconductor process control experience, chipmakers around the globe rely on KLA.\n"
                 "Mandatory:\n• software design skills\n• 2+ years of C# experience")

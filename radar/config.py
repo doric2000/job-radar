@@ -221,7 +221,7 @@ DEFAULTS: dict = {
             r"strong\s+professional\s+experience", r"production[\s-]grade",
             r"strong\s+(background|expertise)", r"\bseasoned\b", r"senior[\s-]level",
             r"end[\s-]to[\s-]end\s+ownership|owning\s+[^.]{0,30}end[\s-]to[\s-]end", r"\bmentor", r"lead\s+(the\s+)?(design|architecture|research|projects?)",
-            r"ניסיון\s+מוכח", r"ניסיון\s+(רב|נרחב|עשיר)", r"ידע\s+(נרחב|מעמיק|רחב)", r"היכרות\s+מעמיקה", r"מומחיות", r"שליטה\s+מלאה",
+            r"ני?סיון\s+מוכח", r"ני?סיון\s+(רב|נרחב|עשיר)", r"ידע\s+(נרחב|מעמיק|רחב)", r"היכרות\s+מעמיקה", r"מומחיות", r"שליטה\s+מלאה",
         ],
         "senior_desc_threshold": 3,
         # "CodeValue is looking for an experienced Cybersecurity Consultant": an opening that asks for an experienced /
@@ -278,7 +278,7 @@ DEFAULTS: dict = {
         "entry_signals": [
             r"\bjunior\b", r"\bjr\b\.?", r"\bgraduates?\b", r"\bgrads?\b", r"new[\s-]?grad", r"entry[\s-]?level",
             r"early[\s-]?career", r"\btrainee\b", r"\bapprentice\b", r"\bcadet\b", r"university\s+hire",
-            r"ג['׳’‘]?ו?ניור", r"בוגר", r"בוגרת", r"בוגרי", r"ללא\s+ניסיון", r"מתחיל", r"\bטרי\b",
+            r"ג['׳’‘]?ו?ניור", r"בוגר", r"בוגרת", r"בוגרי", r"ללא\s+ני?סיון", r"מתחיל", r"\bטרי\b",
         ],
         "internship_signals": [r"\bintern(ship)?s?\b", r"(?<!עם\s)(?<!ב)התמחות(?!\s*ב)", r"מתמחה", r"מתמחים", r"\bco-?op\b"],
         "student_signals": [r"\bstudents?\b", r"סטודנט", r"סטודנטית", r"משרת\s+סטודנט"],
@@ -304,7 +304,7 @@ DEFAULTS: dict = {
         "desc_entry_signals": [
             r"no\s+(prior\s+)?(professional\s+|work\s+)?experience\s+(is\s+)?(required|needed|necessary)",
             r"fresh(ly)?\s+graduates?", r"recent\s+graduates?", r"new\s+graduates?", r"0\s*[-–to]+\s*1\s+years?",
-            r"entry[\s-]?level", r"ללא\s+ניסיון", r"בוגרי\s+תואר", r"בוגרים\s+טריים", r"לא\s+נדרש\s+ניסיון",
+            r"entry[\s-]?level", r"ללא\s+ני?סיון", r"בוגרי\s+תואר", r"בוגרים\s+טריים", r"לא\s+נדרש\s+ני?סיון",
             # "Talented graduates and junior engineers are welcome to apply" (EyeContact, Oct 2026)
             r"(graduates?|juniors?|junior\s+(engineers?|developers?))\b[^.]{0,40}\b(are\s+)?(welcome|encouraged|invited)\s+to\s+apply",
             # "Junior & Early-Career Candidates Welcome" (a heading, no "to apply")
