@@ -66,7 +66,7 @@
 - {name: "Veriti", domain: veriti.ai, cat: cyber, tier: 2}
 - {name: "Eureka Security", domain: eurekasecurity.io, cat: cyber, tier: 2}   # acquired by Tenable
 - {name: "Spera Security", domain: spera.security, cat: cyber, tier: 2}
-- {name: "Cyolo", domain: cyolo.io, cat: cyber, tier: 2}
+- {name: "Cyolo", domain: cyolo.io, cat: cyber, tier: 2, ats: comeet, uid: "F5.005", token: 5F523BE017D417D40011DF359D5F5}
 - {name: "Otorio", domain: otorio.com, cat: cyber, tier: 2}
 - {name: "Sola Security", domain: sola.security, cat: cyber, tier: 2, ats: comeet, uid: "A9.003", token: 9A343759A343751CE91CE939D24D1813469A3}
 - {name: "Guardz", domain: guardz.com, cat: cyber, tier: 2}
@@ -106,7 +106,7 @@
 - {name: "Playtika", domain: playtika.com, cat: tech, tier: 2}
 - {name: "Riskified", domain: riskified.com, cat: tech, tier: 2}
 - {name: "Payoneer", domain: payoneer.com, cat: tech, tier: 2}
-- {name: "Pagaya", domain: pagaya.com, cat: tech, tier: 2}
+- {name: "Pagaya", domain: pagaya.com, cat: tech, tier: 2, ats: greenhouse, token: pagayais}
 - {name: "Melio", domain: melio.com, cat: tech, tier: 2, ats: ashby, token: Melio-payments}
 - {name: "Rapyd", domain: rapyd.net, cat: tech, tier: 2}
 - {name: "Global-e", domain: global-e.com, cat: tech, tier: 2}
@@ -355,3 +355,14 @@
 - {name: "Tomax Think Academy", domain: tomax.co.il, cat: tech, tier: 2, ats: workable, token: tomax}   # Kfar Monash / Sarid; domain unverified; added 2026-11-29
 - {name: "Yael Group", domain: yaelgroup.com, cat: staffing, tier: 2, ats: adam, list_url: "https://yaelgroup.com/jobs/"}   # staffing (government and public sector IT); all ~330 jobs on one page. Added 2026-11-29
 - {name: "Helfy", domain: helfy.co, cat: tech, tier: 2, ats: comeet, uid: "3A.008", token: A38478828E001EA8A381EA8033183D50}   # added 2026-11-29
+- {name: "Echo", domain: echo.ai, cat: cyber, tier: 2, ats: ashby, token: echo.ai}   # added 2026-12-06
+- {name: "Nexxen", domain: nexxen.com, cat: tech, tier: 2, ats: ashby, token: nexxen}   # added 2026-12-06
+- {name: "Ofer Malls", domain: ofer.co.il, cat: tech, tier: 2, ats: comeet, uid: "56.00E", token: 65E263465E1FD6394E2C9226341978394E1FD6}   # added 2026-12-06
+- {name: "Regulus", domain: regulus.com, cat: tech, tier: 2, ats: comeet, uid: "9A.00D", token: A9D4A4B35114A4B54E835114A4BA9D153AA9D}   # added 2026-12-06
+- {name: "BUYME", domain: buyme.co.il, cat: tech, tier: 2, ats: comeet, uid: "B2.008", token: 2B8D980AE01050570D98187815C0570}   # added 2026-12-06
+- {name: "Elmo Motion Control", domain: elmomc.com, cat: tech, tier: 2, ats: comeet, uid: "B3.00F", token: 3BF12BBB3D1A3921B7167AEFC1A3921B777E}   # added 2026-12-06
+- {name: "Vega", domain: vega.io, cat: cyber, tier: 2, ats: comeet, uid: "C9.009", token: 9C9447F139227241392272430ED30ED04E48}   # added 2026-12-06
+- {name: "Fluent Trade Technologies", domain: fluenttech.io, cat: tech, tier: 2, ats: comeet, uid: "E5.00E", token: 5EE2394011CA2394355E239417B8355E2F70}   # added 2026-12-06
+- {name: "Aleph", domain: aleph-holdings.com, cat: tech, tier: 2, ats: lever, token: aleph}   # added 2026-12-06
+- {name: "Dawn Security", domain: dawnsecurity.com, cat: cyber, tier: 2, ats: workable, token: dawn}   # added 2026-12-06
+- {name: "Rayzone Group", domain: rayzone.com, cat: cyber, tier: 2, ats: workable, token: rayzone-group}   # added 2026-12-06
