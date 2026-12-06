@@ -583,6 +583,12 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
             self.assertFalse(self.c.stage1(J(t)).accept, t)
         self.assertFalse(self.c.stage1(J("Go-To-Market Engineer")).accept)
 
+    def test_cto_title_excluded_but_cto_office_passes(self):
+        for t in ["CTO (Hands-on, Full-Stack) | Supply Chain Fintech | Israel", "Hands-on CTO - Full Stack"]:
+            self.assertEqual(self.c.stage1(J(t)).reject_reason.split(":")[0], "seniority", t)
+        for t in ["Full Stack Engineer - CTO Office", "Security Researcher- CTO Office", "CTO Office Software Engineer"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+
     def test_fronted_typo_title(self):
         self.assertTrue(self.c.stage1(J("Fronted Engineer – AI Datacenter Orchestration Platform")).accept)
 

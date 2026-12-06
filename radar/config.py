@@ -272,6 +272,9 @@ DEFAULTS: dict = {
             r"בכיר", r"בכירה", r"ראש\s+צוות", r"מנהל", r"מנהלת", r"ארכיטקט", r"מנוס(ה|ים|ות)",
             # Hebrew for "Expert": 4 👎 and no 👍; Elbit's asks for a year as a cyber architect
             r"מומח(ה|ית|ים)",
+            # the CTO job itself: "CTO (Hands-on, Full-Stack) | ..." (SHEPERD 👎, Dec 2026, passed on "full-stack");
+            # "Full Stack Engineer - CTO Office" and "CTO Operations Engineer" are not excluded
+            r"^\W*(?:(?:hands[\s-]on|field|fractional)\s+)?cto\s*(?:$|[(|/,&–-])",
             # SOC above Tier 1 (the user wants T1); "Tier 1/2" and "L1/L2" stay
             r"\bsoc\b.*(?<!/)\b(tier|t|l)[\s-]?[23]\b", r"(?<!/)\b(tier|t|l)[\s-]?[23]\b.*\bsoc\b",
         ],
