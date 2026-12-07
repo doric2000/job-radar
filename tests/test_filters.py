@@ -589,6 +589,17 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         for t in ["Full Stack Engineer - CTO Office", "Security Researcher- CTO Office", "CTO Office Software Engineer"]:
             self.assertTrue(self.c.stage1(J(t)).accept, t)
 
+    def test_typescript_and_web_mobile_titles(self):
+        for t in ["TypeScript Engineer, JS Agent", "JavaScript Engineer", "QA Engineer – Web & Mobile (5516)", "QA Engineer - Mobile & Web"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+        for t in ["QA Engineer - Mobile", "Senior TypeScript Engineer"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+
+    def test_years_followed_by_a_verb(self):
+        self.assertEqual(extract_experience("Requirements\n5+ years shipping production software, owning work end to end")[0], 5)
+        self.assertEqual(extract_experience("3-5 years writing Go")[0], 3)
+        self.assertIsNone(extract_experience("20+ years serving customers worldwide")[0])
+
     def test_fronted_typo_title(self):
         self.assertTrue(self.c.stage1(J("Fronted Engineer – AI Datacenter Orchestration Platform")).accept)
 

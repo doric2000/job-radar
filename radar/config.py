@@ -42,6 +42,8 @@ DEFAULTS: dict = {
             # "Go Engineer" (Gotfriends backend, Dec 2026): the language named without "lang"
             r"\bgo(?:\s*lang)?\s+(?:backend\s+)?(?:engineer|developer)\b",
             r"\bc\+\+", r"\bgolang\b", r"\brust\b", r"\bpython\b", r"\bjava\b", r"\.net\b", r"\bnode(\.?js)?\b",
+            # "TypeScript Engineer, JS Agent" (Jobgether, Dec 2026)
+            r"\b(?:type|java)script\b",
             # software integration / implementation (incl. AI solutions); hardware integrators are excluded below
             r"integration\s+(engineer|specialist|developer|consultant)",
             # "Junior Software Integrator" (Quality AI: SW release installs, XML config, scripts); bare "Integrator" stays out
@@ -242,7 +244,9 @@ DEFAULTS: dict = {
         # "Software developer and DevOps engineer" passes while "DevOps Engineer" does not.
         "role_exclude_soft": [
             r"data\s+scien", r"machine\s+learning", r"\bml\b", r"data\s+analyst",
-            r"solutions?\s+(architect|engineer|consultant)", r"\bios\b", r"android", r"\bmobile\b",
+            r"solutions?\s+(architect|engineer|consultant)", r"\bios\b", r"android",
+            # mobile-only; "QA Engineer – Web & Mobile" (Dec 2026) is not
+            r"(?<!web & )(?<!web and )(?<!web/)(?<!web / )\bmobile\b(?!\s*(?:&|and|/)\s*web\b)",
             r"manual\s+(qa|test)",
             # network administration (switches/routers) is IT, not software
             r"\bnetwork(ing)?\s+(engineer|administrator|admin|specialist|technician)", r"תקשורת",

@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 30
+FILTERS_VERSION = 31
+# v31: "TypeScript/JavaScript Engineer" and "Web & Mobile" titles; "5+ years shipping production software" counts as required years
 # v30: Hebrew years without "ניסיון" ("לפחות 4 שנים כמפתח") and the short spelling "נסיון" count as required years
 # v29: LinkedIn template spam ("📢 NOW HIRING ... 💰 Salary: ₪") rejected
 # v28: "Go Engineer/Developer" titles; venture-capital ("VC Associate") titles excluded
@@ -39,7 +40,7 @@ FILTERS_VERSION = 30
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"^title not in role families$"
+RECHECK_NOTES = r"^(?:title not in role families|role excluded: [Mm]obile)$"
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 
@@ -161,6 +162,8 @@ _EXP_CONTEXT = re.compile(
     r"developing|development|building|professional|worked|work\s+in|in\s+(?:a\s+)?(?:role|field|position)|"
     # "3+ years in", and ranges / "yrs": CommIT's "3–5 yrs in security operations"
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:of|in)\s+(?!business\b|the\s+(?:market|business)\b)|"
+    # the verb stands in for "experience": "5+ years shipping production software" (Stealth Startup 👎, Dec 2026)
+    r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:shipping|writing|designing|coding|programming|engineering|operating|deploying|implementing)\b|"
     r"\d\s*\+\s*years?\s+of|years?\s+of\s+(?:software|engineering|programming|coding|professional|industry|relevant|practical)",
     re.I | re.U,
 )
