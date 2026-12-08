@@ -174,6 +174,24 @@ class TestClassifier(unittest.TestCase):
         v = c.classify(J("Software Engineer (AI Training)", desc="This is a contract role, fully remote within Israel."))
         self.assertTrue(v.accept, v.reject_reason)
 
+    def test_adjectives_before_experienced(self):
+        cfg = load_config(None)
+        cfg["match"]["include_unspecified_experience"] = True
+        c = Classifier(cfg)
+        v = c.classify(J("Software Development Engineer", desc="We are seeking a passionate and experienced Software Engineer to join the team."))
+        self.assertTrue(v.reject_reason.startswith("asks for experienced"), v.reject_reason)
+        for desc in ("We are looking for a junior and experienced engineers alike.",
+                     "We are looking for a passionate and motivated engineer to work with experienced developers."):
+            v = c.classify(J("Software Development Engineer", desc=desc))
+            self.assertTrue(v.accept, v.reject_reason)
+
+    def test_ui_engineer_is_frontend(self):
+        c = Classifier(load_config(None))
+        for title in ("Junior UI Engineer", "Junior UI Developer"):
+            self.assertTrue(c.classify(J(title, desc="React and TypeScript")).accept, title)
+        for title in ("Junior UI Designer", "Junior UI/UX Designer"):
+            self.assertFalse(c.classify(J(title, desc="Figma")).accept, title)
+
     def test_youre_a_senior_engineer_rejected(self):
         cfg = load_config(None)
         cfg["match"]["include_unspecified_experience"] = True

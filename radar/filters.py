@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 31
+FILTERS_VERSION = 32
+# v32: "UI Engineer/Developer" titles (frontend); "seeking a passionate and experienced ..." counts as asking for experienced
 # v31: "TypeScript/JavaScript Engineer" and "Web & Mobile" titles; "5+ years shipping production software" counts as required years
 # v30: Hebrew years without "ניסיון" ("לפחות 4 שנים כמפתח") and the short spelling "נסיון" count as required years
 # v29: LinkedIn template spam ("📢 NOW HIRING ... 💰 Salary: ₪") rejected
@@ -40,7 +41,7 @@ FILTERS_VERSION = 31
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"^(?:title not in role families|role excluded: [Mm]obile)$"
+RECHECK_NOTES = r"^role excluded: UI$"
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 

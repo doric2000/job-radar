@@ -38,6 +38,8 @@ DEFAULTS: dict = {
             r"infrastructure\s+(software\s+)?engineer", r"platform\s+engineer",
             # "Fronted Engineer" (typo for Frontend: "Fronted Engineer – AI Datacenter Orchestration Platform", Nov 2026)
             r"\bfronted\s+(engineer|developer)",
+            # "Junior UI Engineer" (Dec 2026) is frontend; UI/UX design titles stay excluded
+            r"\bui\s+(software\s+)?(engineer|developer)",
             r"front[\s-]?end", r"\breact\b", r"\bangular\b", r"\bvue(\.?js)?\b", r"web\s+(developer|engineer)",
             # "Go Engineer" (Gotfriends backend, Dec 2026): the language named without "lang"
             r"\bgo(?:\s*lang)?\s+(?:backend\s+)?(?:engineer|developer)\b",
@@ -95,7 +97,7 @@ DEFAULTS: dict = {
             r"\bsales\b", r"account\s+(executive|manager)", r"marketing", r"recruit", r"talent\s+acqui",
             r"\bhr\b", r"human\s+resources", r"\bpeople\b", r"finance", r"accountant", r"\blegal\b", r"counsel",
             r"customer\s+(success|support)", r"support\s+engineer", r"product\s+manager", r"product\s+design",
-            r"\bux\b", r"\bui\b", r"designer", r"business\s+develop", r"\bbdr\b", r"\bsdr\b",
+            r"\bux\b", r"\bui\b(?!\s+(?:software\s+)?(?:engineer|developer))", r"designer", r"business\s+develop", r"\bbdr\b", r"\bsdr\b",
             r"office\s+manager", r"assistant", r"developer\s+(advocate|relations)", r"evangelist",
             r"pre[\s-]?sales", r"technical\s+writer", r"security\s+guard", r"\bguard\b", r"\bgrc\b", r"compliance",
             r"mechanical", r"electrical", r"hardware", r"\bfpga\b", r"\basic\b", r"physical\s+security",
@@ -232,6 +234,9 @@ DEFAULTS: dict = {
             # "You're a fit if: You're a senior React engineer who has shipped..." (Robotic Imaging full stack, 👎)
             r"\byou(?:'|’)?re\s+(?:a|an)\s+(?:senior|staff|principal)\b", r"\byou\s+are\s+(?:a|an)\s+(?:senior|staff|principal)\b",
             r"(looking\s+for|seeking|hiring|searching\s+for|in\s+search\s+of)\s+(an?\s+)?(highly\s+|very\s+)?(experienced|senior|seasoned)\b",
+            # adjectives first: "seeking a passionate and experienced Software Engineer" (PTC, Dec 2026); not "a junior or experienced"
+            r"(looking\s+for|seeking|hiring|searching\s+for|in\s+search\s+of)\s+an?\s+"
+            r"(?:(?!junior|entry|mid\b|graduate|less)[a-z-]+(?:,\s*(?:and\s+)?|\s+(?:and|&)\s+)){1,3}(highly\s+|very\s+)?(experienced|senior|seasoned)\b",
             r"(דרוש|מחפשים|מגייסים|מחפשת|מגייסת)[^.\n]{0,25}(מנוסה|מנוסים|בכיר|בכירה)",
         ],
         # freelance / hourly consulting is not a job; "contract role" stays (two liked Alignerr roles were contracts)
