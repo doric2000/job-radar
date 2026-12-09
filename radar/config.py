@@ -25,6 +25,8 @@ DEFAULTS: dict = {
             r"secur", r"cyber", r"appsec", r"\bapp\s+sec\b", r"\bx?soar\b", r"חדירות", r"\bsoc\b", r"threat", r"vulnerab", r"penetration",
             r"pen[\s-]?test", r"red[\s-]?team", r"\bdfir\b", r"incident\s+response", r"malware",
             r"reverse\s+engineer", r"exploit", r"\bdevsecops\b",
+            # Cynet's SOC analysts are titled "CyOps Analyst" (Dec 2026 miss)
+            r"\bcyops\b",
             # cryptography, not cryptocurrency operations (iFOR "Crypto & Payments Officer" 👎, Nov 2026)
             r"\bcrypto(?!\s*(?:&|and)\s*payments?\b)(?!currenc)",
             # malware / detection / forensics research (Nov 2026: the user asked for malware analyst/researcher and similar)

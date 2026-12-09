@@ -192,6 +192,10 @@ class TestClassifier(unittest.TestCase):
         for title in ("Junior UI Designer", "Junior UI/UX Designer"):
             self.assertFalse(c.classify(J(title, desc="Figma")).accept, title)
 
+    def test_cyops_analyst_is_security(self):
+        c = Classifier(load_config(None))
+        self.assertTrue(c.classify(J("Junior CyOps Analyst", desc="Investigate security alerts in our 24/7 SOC.")).accept)
+
     def test_youre_a_senior_engineer_rejected(self):
         cfg = load_config(None)
         cfg["match"]["include_unspecified_experience"] = True
