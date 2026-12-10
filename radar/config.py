@@ -145,6 +145,9 @@ DEFAULTS: dict = {
             # "Full Stack Developer - Mid Level" (👎); "Junior - Mid Level ..." still passes
             # Hebrew cyber risk management / policy (GRC): Peak Innovation "איש/ת ניהול סיכוני סייבר ואבטחת מידע" 👎
             r"ניהול\s+סיכונ", r"סיכוני\s+סייבר",
+            # the same in English (Log-On "Cyber Risk Management Specialist", "Third Party Cyber Risk Specialist",
+            # "Information Security Governance Specialist", Dec 2026: policy writing / risk surveys, 3+ years)
+            r"cyber\s+risk", r"risk\s+management", r"third[\s-]party\s+risk", r"\bgovernance\b",
             r"^(?!.*junior).*\bmid[\s-]?level",
             # venture-capital investment roles (Team8 "AI-Native VC Associate, Cybersecurity & AI Infrastructure",
             # Dec 2026: passed on "cyber"); "VC++" is not excluded

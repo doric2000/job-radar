@@ -10,6 +10,9 @@ from ..models import Job
 from ..textutil import html_to_text
 
 
+_STUB = re.compile(r"<p>\s*The post .*? appeared first on .*?</p>", re.S)
+
+
 class Rss:
     """Career sites whose job post type has an RSS feed but no REST API (Log-On:
     https://b.log-on.com/feed/?post_type=job, 10 items per page, newest first, &paged=N).
@@ -39,7 +42,9 @@ class Rss:
             for it in items:
                 tag = lambda t: html.unescape(m.group(1).strip()) if (m := re.search(rf"<{t}[^>]*>(.*?)</{t}>", it, re.S)) else ""  # noqa: E731
                 cdata = lambda t: m.group(1) if (m := re.search(rf"<{t}[^>]*><!\[CDATA\[(.*?)\]\]></{t}>", it, re.S)) else ""  # noqa: E731
-                text = "\n".join(x for x in (html_to_text(cdata(t)) for t in ("description", "content:encoded")) if x)
+                # WordPress's "The post <title> appeared first on <site>." stub (Log-On since Dec 2026) is not job
+                # text; keeping it skipped enrich(), so Log-On alerts lost their requirements ("3+" read as no years)
+                text = "\n".join(x for x in (html_to_text(_STUB.sub("", cdata(t))) for t in ("description", "content:encoded")) if x)
                 link, guid = tag("link"), tag("guid")
                 jid = (m.group(1) if (m := re.search(r"[?&]p=(\d+)", guid)) else link.rstrip("/").rsplit("/", 1)[-1])
                 try:

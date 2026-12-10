@@ -581,6 +581,10 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         for t in ["איש/ת ניהול סיכוני סייבר ואבטחת מידע", "מנהל/ת סיכוני סייבר"]:
             self.assertFalse(self.c.stage1(J(t)).accept, t)
         self.assertTrue(self.c.stage1(J("מיישם/ת אבטחת מידע וסייבר")).accept)
+        for t in ["דרוש/ה Cyber Risk Management Specialist לארגון מוביל", "Third Party Cyber Risk Specialist",
+                  "Information Security Governance Specialist", "Third-Party Risk Analyst"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+        self.assertTrue(self.c.stage1(J("Cyber Security Implementer")).accept)
 
     def test_programmer_hebrew_and_test_development_titles(self):
         for t in ["תוכניתן/ית ממשקים", "Test Development Engineer - Israel"]:

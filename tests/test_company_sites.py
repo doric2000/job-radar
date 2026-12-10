@@ -100,6 +100,13 @@ class TestCompanySites(unittest.TestCase):
         self.assertEqual((j.job_id, j.title, j.date_kind), ("20632", "דרוש/ה מפתח/ת C# ג’וניור", "published"))
         self.assertEqual(j.posted_at.isoformat(), "2026-10-25T14:13:28+00:00")
         self.assertEqual(Rss(http).enrich(j, c).description, "• עד שנתיים ניסיון ב-C#")
+        # WordPress's "The post ... appeared first on ..." stub is not job text: the job page is still read
+        stub = '<p>The post <a href="https://b.x.com/job/junior-csharp/">x</a> appeared first on <a href="https://b.x.com">y</a>.</p>\n'
+        item2 = item.replace("</item>", f"<description><![CDATA[{stub}]]></description>"
+                             f"<content:encoded><![CDATA[{stub}]]></content:encoded></item>")
+        [j] = Rss(FakeHttp({"paged=2": "<rss></rss>", "feed/": f"<rss>{item2}</rss>", "/job/junior-csharp/": page})).list_jobs(c)
+        self.assertEqual(j.description, "")
+        self.assertEqual(Rss(http).enrich(j, c).description, "• עד שנתיים ניסיון ב-C#")
         # Matrix re-imports every job daily, so its pubDate is ignored
         [j] = Rss(http).list_jobs({**c, "dates": False})
         self.assertEqual((j.posted_at, j.date_kind), (None, "unknown"))
