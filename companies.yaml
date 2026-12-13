@@ -108,7 +108,7 @@
 - {name: "Payoneer", domain: payoneer.com, cat: tech, tier: 2}
 - {name: "Pagaya", domain: pagaya.com, cat: tech, tier: 2, ats: greenhouse, token: pagayais}
 - {name: "Melio", domain: melio.com, cat: tech, tier: 2, ats: ashby, token: Melio-payments}
-- {name: "Rapyd", domain: rapyd.net, cat: tech, tier: 2}
+- {name: "Rapyd", domain: rapyd.net, cat: tech, tier: 2, ats: comeet, uid: "73.00E", token: 37E11766FC1F6E11761F6E6FC01BF06FC}
 - {name: "Global-e", domain: global-e.com, cat: tech, tier: 2}
 - {name: "Lightricks", domain: lightricks.com, cat: tech, tier: 2, ats: greenhouse, token: ltx}
 - {name: "HiBob", domain: hibob.com, cat: tech, tier: 2}
@@ -366,3 +366,15 @@
 - {name: "Aleph", domain: aleph-holdings.com, cat: tech, tier: 2, ats: lever, token: aleph}   # added 2026-12-06
 - {name: "Dawn Security", domain: dawnsecurity.com, cat: cyber, tier: 2, ats: workable, token: dawn}   # added 2026-12-06
 - {name: "Rayzone Group", domain: rayzone.com, cat: cyber, tier: 2, ats: workable, token: rayzone-group}   # added 2026-12-06
+- {name: "Guideline (Hashavim 360)", domain: hashavim.co.il, cat: tech, tier: 2, ats: comeet, uid: "89.009", token: 98942BF98998939361C9B39361C9B2FAD989}   # added 2026-12-13
+- {name: "Personetics", domain: personetics.com, cat: tech, tier: 2, ats: comeet, uid: "83.00A", token: 38A11B2A9E018C60153C714A9E38A}   # added 2026-12-13
+- {name: "Cross River", domain: crossriver.com, cat: tech, tier: 2, ats: comeet, uid: "C7.00F", token: 7CF2EDA1F3C270B1F3CF9E4647270B4647270B}   # added 2026-12-13
+- {name: "Kayhut", domain: kayhut.com, cat: cyber, tier: 2, ats: comeet, uid: "F0.00B", token: FB3EC1F66DD6DD01F62F12F1FB}   # added 2026-12-13
+- {name: "Tenzai", domain: tenzai.com, cat: cyber, tier: 2, ats: comeet, uid: "1B.002", token: B124D7E4D7E213663A2B122136375A375A375A}   # added 2026-12-13
+- {name: "Plaee", domain: plaee.com, cat: tech, tier: 2, ats: comeet, uid: "5B.004", token: B544F4C5AA043F843F8043F84F4C2D500}   # added 2026-12-13
+- {name: "mPrest", domain: mprest.com, cat: tech, tier: 2, ats: comeet, uid: "38.005", token: 835313E290939730106A313E0189F2909}   # added 2026-12-13
+- {name: "Fetcherr", domain: fetcherr.com, cat: tech, tier: 2, ats: comeet, uid: "68.006", token: 866326432643ACA866219829FE10CC193229FE}   # added 2026-12-13
+- {name: "Mayven", domain: mayven.co.il, cat: tech, tier: 2, ats: comeet, uid: "0B.002", token: B024D0E4D0EB02631221062106370A5810370A}   # domain unverified; added 2026-12-13
+- {name: "Shva", domain: shva.co.il, cat: tech, tier: 2, ats: comeet, uid: "1B.007", token: B174DA14DA12C5C21452145428A58B82C5C428A}   # added 2026-12-13
+- {name: "imper.ai", domain: imper.ai, cat: cyber, tier: 2, ats: ashby, token: imper}   # added 2026-12-13
+- {name: "Bay Security", domain: bay.security, cat: cyber, tier: 2, ats: ashby, token: bay}   # added 2026-12-13
