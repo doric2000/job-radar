@@ -196,6 +196,24 @@ class TestClassifier(unittest.TestCase):
         c = Classifier(load_config(None))
         self.assertTrue(c.classify(J("Junior CyOps Analyst", desc="Investigate security alerts in our 24/7 SOC.")).accept)
 
+    def test_hebrew_ai_implementer_titles(self):
+        c = Classifier(load_config(None))
+        d = "אנחנו מחפשים מיישם/ת AI עם ניסיון של כשנה בהקמה ובפיתוח של סוכנים ואוטומציות באמצעות כלי AI."
+        for title in ("לארגון במרכז דרוש/ה מיישם/ת AI", "מיישם AI", "מיישמת AI"):
+            v = c.classify(J(title, desc=d))
+            self.assertTrue(v.accept, title)
+            self.assertEqual(v.req_years, 1)
+        for title in ("מיישם/ת SAP", "מיישם/ת Salesforce עם ידע ב AI", "מיישם/ת מערכות CRM"):
+            self.assertFalse(c.classify(J(title, desc=d)).accept, title)
+
+    def test_product_owner_experts_and_misspelled_architect_rejected(self):
+        cfg = load_config(None)
+        cfg["match"]["include_unspecified_experience"] = True
+        c = Classifier(cfg)
+        for title in ("Data Security Product Owner", "Cloud experts, Cloud security experts",
+                      "ONE מגייסת אריכטקט אבטחת מידע וסייבר לחצי משרה בקרית אונו!", "ארכיטקט/ית אבטחת מידע"):
+            self.assertFalse(c.classify(J(title, desc="Cloud security.")).accept, title)
+
     def test_youre_a_senior_engineer_rejected(self):
         cfg = load_config(None)
         cfg["match"]["include_unspecified_experience"] = True

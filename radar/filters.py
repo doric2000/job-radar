@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 34
+FILTERS_VERSION = 35
+# v35: Hebrew "מיישם/ת AI" (AI implementation) titles; "Product Owner", plural "Experts" and misspelled "אריכטקט" rejected
 # v34: English cyber-risk / governance (GRC) titles excluded
 # v33: "CyOps Analyst" (Cynet SOC) titles
 # v32: "UI Engineer/Developer" titles (frontend); "seeking a passionate and experienced ..." counts as asking for experienced

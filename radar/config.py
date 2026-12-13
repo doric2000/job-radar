@@ -56,6 +56,8 @@ DEFAULTS: dict = {
             r"professional\s+services\s+(engineer|consultant|specialist)", r"(deployment|onboarding|technical\s+services)\s+engineer",
             r"\b(software|api|saas|data|cloud|platform|backend|crm|erp)\s+integration", r"implementation",
             r"\bai\s+(solutions?|engineer|developer|specialist|implementation)",
+            # "מיישם/ת AI" (Matrix, Dec 2026: agents and automations, about a year of experience; also Elad, Yael Group)
+            r"מייש[מם](?:[./]?ת)?\s+(?:פתרונות\s+)?(?:ai|בינה\s+מלאכותית)(?![a-z])",
             # any AI/LLM/agent role title: "AI Productivity Engineer", "AI Automation Developer", "LLM Agents Engineer"
             r"\b(?:ai|llm|genai|gen[\s-]?ai|agentic|artificial\s+intelligence)\b[\w\s&/,.-]{0,30}\b(?:engineer|developer|specialist)\b",
             # DevOps / cloud (also misspelled "Devope" / "Dev Ops": LSports, Nov 2026)
@@ -99,6 +101,8 @@ DEFAULTS: dict = {
             r"\bsales\b", r"account\s+(executive|manager)", r"marketing", r"recruit", r"talent\s+acqui",
             r"\bhr\b", r"human\s+resources", r"\bpeople\b", r"finance", r"accountant", r"\blegal\b", r"counsel",
             r"customer\s+(success|support)", r"support\s+engineer", r"product\s+manager", r"product\s+design",
+            # "Data Security Product Owner" (Thales, Dec 2026: passed on "secur"; a product role, not development)
+            r"product\s+owner",
             r"\bux\b", r"\bui\b(?!\s+(?:software\s+)?(?:engineer|developer))", r"designer", r"business\s+develop", r"\bbdr\b", r"\bsdr\b",
             r"office\s+manager", r"assistant", r"developer\s+(advocate|relations)", r"evangelist",
             r"pre[\s-]?sales", r"technical\s+writer", r"security\s+guard", r"\bguard\b", r"\bgrc\b", r"compliance",
@@ -282,8 +286,9 @@ DEFAULTS: dict = {
         "seniority_exclude": [
             r"\bsenior\b", r"\bsr\b\.?", r"\bstaff\b", r"\bprincipal\b", r"\blead\b", r"\bhead\b",
             r"\bdirector\b", r"\bvp\b", r"vice\s+president", r"\bchief\b", r"\bmanager\b", r"\barchitect\b",
-            r"\bdistinguished\b", r"\bfellow\b", r"\bexperienced\b", r"\bexpert\b", r"\bfounding\b", r"\biii\b", r"\biv\b", r"\blevel\s*[3-9]\b", r"\bl[4-9]\b",
-            r"בכיר", r"בכירה", r"ראש\s+צוות", r"מנהל", r"מנהלת", r"ארכיטקט", r"מנוס(ה|ים|ות)",
+            r"\bdistinguished\b", r"\bfellow\b", r"\bexperienced\b", r"\bexperts?\b", r"\bfounding\b", r"\biii\b", r"\biv\b", r"\blevel\s*[3-9]\b", r"\bl[4-9]\b",
+            r"בכיר", r"בכירה", r"ראש\s+צוות", r"מנהל", r"מנהלת", r"א(?:רכי|ריכ)טקט",  # also the misspelled "אריכטקט" (ONE, Matrix, Dec 2026)
+            r"מנוס(ה|ים|ות)",
             # Hebrew for "Expert": 4 👎 and no 👍; Elbit's asks for a year as a cyber architect
             r"מומח(ה|ית|ים)",
             # the CTO job itself: "CTO (Hands-on, Full-Stack) | ..." (SHEPERD 👎, Dec 2026, passed on "full-stack");
