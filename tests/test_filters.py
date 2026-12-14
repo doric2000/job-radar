@@ -689,3 +689,15 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
             self.assertEqual(classify_location(J("Dev", loc=loc), cfg)[0], "", loc)
         for loc in ["Remote", "Remote (EMEA)", "Remote - Worldwide", "Fully Remote / Hybrid", "Remote, Israel", "Remote-first"]:
             self.assertNotEqual(classify_location(J("Dev", loc=loc), cfg)[0], "", loc)
+
+    def test_hebrew_years_with_qualifier_before_experience(self):
+        # UCL "מומחה/ית אינטגרציה": read as "no years stated"
+        self.assertEqual(extract_experience("3 שנים ומעלה ניסיון בתפעול, אינטגרציה ותחזוקה של מערכות – חובה.")[0], 3)
+        self.assertEqual(extract_experience("שנתיים ומעלה ניסיון עם Git ו-CI/CD – חובה.")[0], 2)
+        self.assertEqual(extract_experience("4 שנים לפחות ניסיון בפיתוח")[0], 4)
+        self.assertEqual(extract_experience("3 שנים ומעלה ניסיון ב-Java – יתרון")[0], None)
+
+    def test_posting_that_says_coding_is_not_part_of_the_role(self):
+        # iTalent "Application Development Engineer" (semiconductor applications)
+        self.assertFalse(self.c.classify(J("Application Development Engineer", desc="1 year of experience with Python. Coding is not part of the role")).accept)
+        self.assertTrue(self.c.classify(J("Application Development Engineer", desc="1 year of experience with Python. Coding is a big part of the role")).accept)

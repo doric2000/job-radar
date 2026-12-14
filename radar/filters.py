@@ -145,14 +145,16 @@ _HE_NUM = r"\d{1,2}|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עש�
 _HE_QUAL = r"(?:(?:מעל|לפחות|מינימום|יותר\s+מ[-־]?|כ[-־]?|בן|בת)\s*)*"
 # adjectives between "ניסיון" and the number: "ניסיון מוכח של כ-5 שנים", "ניסיון מעשי של 3 שנים"
 _HE_ADJ = r"(?:(?:מוכח|מעשי|רלוונטי|קודם|מקצועי|תעסוקתי|טכני)\s+)*"
+# "3 שנים ומעלה ניסיון בתפעול", "שנתיים ומעלה ניסיון" (UCL, Dec 2026): a qualifier between the years and "ניסיון"
+_HE_MORE = r"(?:\s+(?:ומעלה|ויותר|לפחות|או\s+יותר))?"
 # what follows "N שנים" when it is a requirement without the word "ניסיון" (not "20 שנים בשוק")
 _HE_ROLE = r"(?:עבודה|פיתוח|כ[א-ת]|ב(?:פיתוח|תחום|תפקיד|עבודה|ניהול|בדיקות|הובלת|כתיבת|אבטחת|תכנות))"
 _HE_YEARS = re.compile(
-    rf"(?:(?P<a>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<b>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה)(?:\s+של)?\s*ני?סיון)"
+    rf"(?:(?P<a>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<b>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה){_HE_MORE}(?:\s+של)?\s*ני?סיון)"
     rf"|(?:ני?סיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<c>{_HE_NUM})\s*(?:\+|[-–]\s*(?P<d>\d{{1,2}}))?\s*\+?\s*(?:שנות|שנים|שנה))"
     rf"|(?:(?:מעל|לפחות|מינימום|יותר\s+מ[-־]?)\s*(?P<e>{_HE_NUM})\s*\+?\s*(?:שנות|שנים))"
     rf"|(?:ני?סיון\s+{_HE_ADJ}(?:של\s+)?{_HE_QUAL}(?P<w2>שנתיים|שנה)(?=\s|$|[.,;]))"
-    r"|(?P<w>שנתיים|שנת|שנה)\s*ני?סיון"
+    rf"|(?P<w>שנתיים|שנת|שנה){_HE_MORE}\s*ני?סיון"
     # "4 שנים כמפתח", "3 שנים בפיתוח": the role or field stands in for "ניסיון"
     rf"|(?:(?P<f>{_HE_NUM})\s*\+?\s*(?:שנים|שנות)\s+{_HE_ROLE})",
     re.U,
@@ -396,6 +398,7 @@ class Classifier:
         self.senior_desc = _compile(m["senior_desc_signals"])
         self.experienced_intro = _compile(m["experienced_intro_signals"])
         self.freelance = _compile(m["freelance_signals"])
+        self.noncoding = _compile(m.get("noncoding_signals") or [])
         self.spam = _compile(m.get("spam_signals") or [])
         self.max_years = int(m["max_years_accept"])
         self.company_exc = _compile(m.get("company_exclude", []))
@@ -472,6 +475,9 @@ class Classifier:
 
         if (hit := _any(self.spam, desc)):
             v.accept, v.reject_reason = False, f"spam template: {hit}"[:60]
+            return v
+        if (hit := _any(self.noncoding, desc)):
+            v.accept, v.reject_reason = False, f"not a coding role: {hit}"[:60]
             return v
         if (hit := _any(self.freelance, t + "\n" + desc)):
             v.accept, v.reject_reason = False, f"freelance: {hit}"

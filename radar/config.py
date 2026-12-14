@@ -250,6 +250,9 @@ DEFAULTS: dict = {
         ],
         # freelance / hourly consulting is not a job; "contract role" stays (two liked Alignerr roles were contracts)
         "freelance_signals": [r"\bfreelance(r)?\b", r"פרילנס"],  # checked in the title and the description
+        # The posting itself says it is not a development job: iTalent "Application Development Engineer" (Dec 2026,
+        # semiconductor applications between marketing and R&D): "Coding is not part of the role"
+        "noncoding_signals": [r"\b(?:coding|programming|software\s+development)\s+is\s+not\s+(?:a\s+)?part\s+of\s+(?:the|this)\s+(?:role|job|position)"],
         # Template spam on LinkedIn (Dec 2026): unrelated foreign pages ("RoadShow Chile", "Chile Business Apartments",
         # "DAMA Malta", "ACME Chile") post generic Israeli jobs as "📢 NOW HIRING: ...! ... 💰 Salary: ₪18,000–₪27,000 / Month".
         # Checked in the description; real postings don't use this emoji header / salary line
