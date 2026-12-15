@@ -134,6 +134,8 @@ DEFAULTS: dict = {
             r"ממונה\s+ביטחון", r"קצין\s+ביטחון", r"security\s+officer", r"content\s+specialist",
             r"chip\s+design", r"\bmri\b", r"production\s+test", r"\bi&c\b", r"commissioning", r"technologist",
             r"pharmacovigilance", r"employee\s+experience",
+            # "secur" also matches securities law: IEC "Corporate & Securities Lawyer" 👎 (Dec 2026)
+            r"\bsecurities\b", r"\blawyer\b", r"\battorney\b", r"עור[ךכ][./]?ת?[\s-]+דין",
             # IT administration of AI SaaS tools (Copilot/ChatGPT licences): "AI Tools Operations Specialist" 👎
             # (MatchPointIT, Nov 2026; also posted by Sela, INGIMA, Mertens), "AI Support Operations Specialist"
             r"\bai\s+(?:tools?|support)\s+operations?\b",
@@ -252,7 +254,9 @@ DEFAULTS: dict = {
         "freelance_signals": [r"\bfreelance(r)?\b", r"פרילנס"],  # checked in the title and the description
         # The posting itself says it is not a development job: iTalent "Application Development Engineer" (Dec 2026,
         # semiconductor applications between marketing and R&D): "Coding is not part of the role"
-        "noncoding_signals": [r"\b(?:coding|programming|software\s+development)\s+is\s+not\s+(?:a\s+)?part\s+of\s+(?:the|this)\s+(?:role|job|position)"],
+        "noncoding_signals": [r"\b(?:coding|programming|software\s+development)\s+is\s+not\s+(?:a\s+)?part\s+of\s+(?:the|this)\s+(?:role|job|position)",
+                              # a product manager ad under another title: Nisha "AI Evaluation Specialist" 👎 (Dec 2026)
+                              r"\byears?\s+of\s+product\s+management\s+experience\b"],
         # Template spam on LinkedIn (Dec 2026): unrelated foreign pages ("RoadShow Chile", "Chile Business Apartments",
         # "DAMA Malta", "ACME Chile") post generic Israeli jobs as "📢 NOW HIRING: ...! ... 💰 Salary: ₪18,000–₪27,000 / Month".
         # Checked in the description; real postings don't use this emoji header / salary line

@@ -701,3 +701,14 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         # iTalent "Application Development Engineer" (semiconductor applications)
         self.assertFalse(self.c.classify(J("Application Development Engineer", desc="1 year of experience with Python. Coding is not part of the role")).accept)
         self.assertTrue(self.c.classify(J("Application Development Engineer", desc="1 year of experience with Python. Coding is a big part of the role")).accept)
+
+    def test_securities_lawyer_rejected(self):
+        # IEC "Corporate & Securities Lawyer" went out because "secur" matches "Securities"
+        for t in ["Corporate & Securities Lawyer", "Cyber & Privacy Attorney", "עורך/ת דין סייבר", "עורכ.ת דין סייבר", "עורכת דין אבטחת מידע"]:
+            self.assertTrue(self.c.stage1(J(t)).reject_reason.startswith("role excluded"), t)
+        self.assertTrue(self.c.stage1(J("Security Engineer")).accept)
+
+    def test_product_manager_ad_under_another_title(self):
+        # Nisha "AI Evaluation Specialist": the text hires a product manager
+        self.assertFalse(self.c.classify(J("AI Evaluation Specialist", desc="Requirements:\n2+ years of product management experience")).accept)
+        self.assertTrue(self.c.classify(J("AI Evaluation Specialist", desc="Requirements:\n2+ years of Python experience, working with product management")).accept)
