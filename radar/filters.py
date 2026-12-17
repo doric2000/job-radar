@@ -16,7 +16,9 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 35
+FILTERS_VERSION = 36
+# v36: a title that is only "Development", decided by the description; "5 years as security architect" counts as required years;
+# "Team Leader", physical-security and systems-analyst ads rejected
 # v35: Hebrew "מיישם/ת AI" (AI implementation) titles; "Product Owner", plural "Experts" and misspelled "אריכטקט" rejected
 # v34: English cyber-risk / governance (GRC) titles excluded
 # v33: "CyOps Analyst" (Cynet SOC) titles
@@ -170,6 +172,8 @@ _EXP_CONTEXT = re.compile(
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:of|in)\s+(?!business\b|the\s+(?:market|business)\b)|"
     # the verb stands in for "experience": "5+ years shipping production software" (Stealth Startup 👎, Dec 2026)
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:shipping|writing|designing|coding|programming|engineering|operating|deploying|implementing)\b|"
+    # "at least 5 years as security architect" (Security Architecture Team Leader, Dec 2026)
+    r"\d\s*(?:\+|[-–—]\s*\d{1,2})?\s*(?:years?|yrs?)\s+as\s+(?!a\s+(?:company|market|global|leading|leader)\b)|"
     r"\d\s*\+\s*years?\s+of|years?\s+of\s+(?:software|engineering|programming|coding|professional|industry|relevant|practical)",
     re.I | re.U,
 )

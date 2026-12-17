@@ -147,6 +147,8 @@ DEFAULTS: dict = {
             r"customer\s+service", r"personal\s+security",
             # Wix "Full stack organic growth marketer", Howden "Cyber Claims Executive", CYBERLABS office admin,
             # IAI "מפתח/ת מערכות אופטיות"
+            # Pinkerton "Regional Security Advisor" (Dec 2026): physical security of sites and staff
+            r"regional\s+security\s+(?:advis[oe]r|manager|supervisor|specialist)",
             r"\bmarketer", r"אדמין", r"ניהול\s+משרד", r"אופטי", r"\boptical\b",
             # "Full Stack Developer - Mid Level" (👎); "Junior - Mid Level ..." still passes
             # Hebrew cyber risk management / policy (GRC): Peak Innovation "איש/ת ניהול סיכוני סייבר ואבטחת מידע" 👎
@@ -209,7 +211,9 @@ DEFAULTS: dict = {
         # A junior title that names no field ("Junior-Mid Engineer" at Backslash Security, Nov 2026): the description
         # decides, so it passes only when it reads as software work and not hardware/electronics. Only fully bare
         # titles: "Junior Verification/DFT/RTL Engineer" name a (chip) field and stay out
-        "junior_generic_titles": [r"^\W*(junior|jr\.?|graduates?|new[\s-]?grads?|entry[\s-]?level)(\s*[-/–]\s*mid(\s*level)?)?\s+(engineer|developer)\b\W*$"],
+        "junior_generic_titles": [r"^\W*(junior|jr\.?|graduates?|new[\s-]?grads?|entry[\s-]?level)(\s*[-/–]\s*mid(\s*level)?)?\s+(engineer|developer)\b\W*$",
+                                  # a title that is only "Development" (FAZE Security, offensive-security platform, Dec 2026)
+                                  r"^\W*development\W*$"],
         "junior_generic_desc_signals": [
             r"back[\s-]?end", r"front[\s-]?end", r"full[\s-]?stack", r"micro[\s-]?services?", r"\bapis?\b", r"software\s+(engineer|develop)",
             r"\bpython\b", r"\bjava\b", r"typescript", r"javascript", r"\bnode(\.?js)?\b", r"\bgolang\b", r"\bc#", r"\breact\b",
@@ -256,7 +260,11 @@ DEFAULTS: dict = {
         # semiconductor applications between marketing and R&D): "Coding is not part of the role"
         "noncoding_signals": [r"\b(?:coding|programming|software\s+development)\s+is\s+not\s+(?:a\s+)?part\s+of\s+(?:the|this)\s+(?:role|job|position)",
                               # a product manager ad under another title: Nisha "AI Evaluation Specialist" 👎 (Dec 2026)
-                              r"\byears?\s+of\s+product\s+management\s+experience\b"],
+                              r"\byears?\s+of\s+product\s+management\s+experience\b",
+                              # physical security under a "security" title (Pinkerton, Dec 2026)
+                              r"\b(?:application\s+of|all)\s+physical\s+security\b|\bphysical\s+security\s+(?:sme|issues)\b",
+                              # a systems-analyst ad under another title: Blue-Premium "Software Engineer" (Dec 2026, Siebel CRM)
+                              r"(?:דרוש|דרושה|דרוש[/.]ה)\s+מנתח(?:ת|[/.]ת)?\s+מערכות(?![^\n]{0,40}מפתח)"],
         # Template spam on LinkedIn (Dec 2026): unrelated foreign pages ("RoadShow Chile", "Chile Business Apartments",
         # "DAMA Malta", "ACME Chile") post generic Israeli jobs as "📢 NOW HIRING: ...! ... 💰 Salary: ₪18,000–₪27,000 / Month".
         # Checked in the description; real postings don't use this emoji header / salary line
@@ -292,7 +300,7 @@ DEFAULTS: dict = {
         ],
         "seniority_exclude": [
             r"\bsenior\b", r"\bsr\b\.?", r"\bstaff\b", r"\bprincipal\b", r"\blead\b", r"\bhead\b",
-            r"\bdirector\b", r"\bvp\b", r"vice\s+president", r"\bchief\b", r"\bmanager\b", r"\barchitect\b",
+            r"\bteam\s+leader\b", r"\bdirector\b", r"\bvp\b", r"vice\s+president", r"\bchief\b", r"\bmanager\b", r"\barchitect\b",
             r"\bdistinguished\b", r"\bfellow\b", r"\bexperienced\b", r"\bexperts?\b", r"\bfounding\b", r"\biii\b", r"\biv\b", r"\blevel\s*[3-9]\b", r"\bl[4-9]\b",
             r"בכיר", r"בכירה", r"ראש\s+צוות", r"מנהל", r"מנהלת", r"א(?:רכי|ריכ)טקט",  # also the misspelled "אריכטקט" (ONE, Matrix, Dec 2026)
             r"מנוס(ה|ים|ות)",

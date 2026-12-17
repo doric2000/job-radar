@@ -712,3 +712,31 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         # Nisha "AI Evaluation Specialist": the text hires a product manager
         self.assertFalse(self.c.classify(J("AI Evaluation Specialist", desc="Requirements:\n2+ years of product management experience")).accept)
         self.assertTrue(self.c.classify(J("AI Evaluation Specialist", desc="Requirements:\n2+ years of Python experience, working with product management")).accept)
+
+    def test_years_as_a_role(self):
+        # "Security Architecture Team Leader" went out as "no years stated"
+        self.assertEqual(extract_experience("• 1+ years as a TL and at least 5 years as security architect.")[0], 5)
+        self.assertEqual(extract_experience("3 years as a backend developer")[0], 3)
+        self.assertIsNone(extract_experience("Celebrating 10 years as a leading vendor")[0])
+        self.assertIsNone(extract_experience("2 years as a QA engineer is an advantage")[0])
+
+    def test_team_leader_title_is_senior(self):
+        self.assertTrue(self.c.stage1(J("Security Architecture Team Leader")).reject_reason.startswith("seniority"))
+
+    def test_physical_security_rejected(self):
+        # Pinkerton "Regional Security Advisor"
+        self.assertFalse(self.c.stage1(J("Regional Security Advisor")).accept)
+        self.assertFalse(self.c.classify(J("Security Specialist", desc="Primary point of contact for all physical security issues")).accept)
+        self.assertTrue(self.c.classify(J("Security Analyst", desc="SOC analyst, 1 year of experience. Data centers have physical security")).accept)
+
+    def test_systems_analyst_ad_under_another_title(self):
+        # Blue-Premium "Software Engineer": the text hires a Siebel CRM systems analyst
+        self.assertFalse(self.c.classify(J("Software Engineer", desc="דרוש/ה מנתח/ת מערכות CRM / Siebel שרוצה להשפיע")).accept)
+        self.assertTrue(self.c.classify(J("Software Engineer", desc="דרוש/ה מנתח/ת מערכות ומפתח/ת Python, שנת ניסיון")).accept)
+        self.assertTrue(self.c.classify(J("Software Engineer", desc="עבודה מול מנתחי מערכות, שנת ניסיון בפיתוח")).accept)
+
+    def test_title_that_is_only_development(self):
+        # FAZE Security "Development": a software developer on an offensive-security platform
+        self.assertTrue(self.c.classify(J("Development", desc="Strong software development and programming skills. 1 year of experience")).accept)
+        self.assertFalse(self.c.classify(J("Development", desc="Raise donations and grow partnerships for the museum")).accept)
+        self.assertFalse(self.c.stage1(J("Business Development")).accept)
