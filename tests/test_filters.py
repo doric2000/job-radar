@@ -420,6 +420,11 @@ class TestClassifier(unittest.TestCase):
                   "AI Solutions Specialist"]:
             self.assertTrue(self.c.stage1(J(t)).accept, t)
 
+    def test_social_media_titles_excluded(self):
+        for t in ["AI Automation & Social Media Specialist", "מנהל/ת סושיאל", "מומחה/ית רשתות חברתיות ו-AI"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+        self.assertTrue(self.c.stage1(J("AI Automation Engineer")).accept)
+
     def test_internship_open_to_graduates_kept(self):
         for desc in ("Currently pursuing or recently completed a degree in Computer Science.",
                      "Current students and recent graduates are welcome."):

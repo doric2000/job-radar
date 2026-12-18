@@ -149,6 +149,8 @@ DEFAULTS: dict = {
             # IAI "מפתח/ת מערכות אופטיות"
             # Pinkerton "Regional Security Advisor" (Dec 2026): physical security of sites and staff
             r"regional\s+security\s+(?:advis[oe]r|manager|supervisor|specialist)",
+            # Empire Media Network "AI Automation & Social Media Specialist" 👎 (Dec 2026): owns social channels
+            r"social\s+media", r"סושיאל", r"רשתות\s+חברתיות",
             r"\bmarketer", r"אדמין", r"ניהול\s+משרד", r"אופטי", r"\boptical\b",
             # "Full Stack Developer - Mid Level" (👎); "Junior - Mid Level ..." still passes
             # Hebrew cyber risk management / policy (GRC): Peak Innovation "איש/ת ניהול סיכוני סייבר ואבטחת מידע" 👎
