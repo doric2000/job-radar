@@ -378,3 +378,18 @@
 - {name: "Shva", domain: shva.co.il, cat: tech, tier: 2, ats: comeet, uid: "1B.007", token: B174DA14DA12C5C21452145428A58B82C5C428A}   # added 2026-12-13
 - {name: "imper.ai", domain: imper.ai, cat: cyber, tier: 2, ats: ashby, token: imper}   # added 2026-12-13
 - {name: "Bay Security", domain: bay.security, cat: cyber, tier: 2, ats: ashby, token: bay}   # added 2026-12-13
+- {name: "IONIX", domain: ionix.io, cat: cyber, tier: 2, ats: comeet, uid: "08.003", token: 8033012200C481B18098030381500}   # added 2026-12-20
+- {name: "Frame Security", domain: framesecurity.com, cat: cyber, tier: 2, ats: comeet, uid: "FA.002", token: AF24C9E4C9E015E457906282579036BA36BA}   # added 2026-12-20
+- {name: "Clinch", domain: clinch.co, cat: tech, tier: 2, ats: comeet, uid: "42.007", token: 24791C1238DAA6D5147FB63147F6D5FF1}   # added 2026-12-20
+- {name: "Jeen.ai", domain: jeen.ai, cat: tech, tier: 2, ats: comeet, uid: "DA.008", token: AD84BE841104BE8AD856C02B6015B04BE84BE8}   # added 2026-12-20
+- {name: "Cymotive", domain: cymotive.com, cat: cyber, tier: 2, ats: comeet, uid: "F1.008", token: 1F87E0DC8DC87E0BD0FC0BD09D87E0}   # added 2026-12-20
+- {name: "BlinkOps", domain: blinkops.com, cat: cyber, tier: 2, ats: comeet, uid: "C7.004", token: 7C42E981F101F10365C174C2E98F88F880}   # added 2026-12-20
+- {name: "Sentra", domain: sentra.io, cat: cyber, tier: 2, ats: comeet, uid: "87.00B", token: 78B2D421E2C025B7043E378B78B2D42}   # added 2026-12-20
+- {name: "Bond Sports", domain: bondsports.co, cat: tech, tier: 2, ats: comeet, uid: "F7.009", token: 7F92FD61FE43FC837CF17EB1FE417EB3FC80}   # added 2026-12-20
+- {name: "WeSki", domain: weski.com, cat: tech, tier: 2, ats: comeet, uid: "F8.00C", token: 8FC35E847E03EE423F011F811F801AF435E8}   # added 2026-12-20
+- {name: "Cardo Systems", domain: cardosystems.com, cat: tech, tier: 2, ats: comeet, uid: "F2.003", token: 2F3EBF2F32F35E614A58D9BCC11B2EBF}   # added 2026-12-20
+- {name: "Sensi.AI", domain: sensi.ai, cat: tech, tier: 2, ats: ashby, token: sensi-ai}   # added 2026-12-20
+- {name: "Viz.ai", domain: viz.ai, cat: tech, tier: 2, ats: ashby, token: viz.ai}   # added 2026-12-20
+- {name: "PointFive", domain: pointfive.co, cat: tech, tier: 2, ats: ashby, token: pointfive}   # added 2026-12-20
+- {name: "Cribl", domain: cribl.io, cat: tech, tier: 2, ats: ashby, token: cribl}   # added 2026-12-20
+- {name: "OnTarget", domain: ontargetcommunication.com, cat: tech, tier: 2, ats: recruitee, token: ontarget}   # recruiter; added 2026-12-20
