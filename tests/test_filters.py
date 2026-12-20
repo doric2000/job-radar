@@ -402,6 +402,15 @@ class TestClassifier(unittest.TestCase):
         v = self.c.classify(J("Junior Integration Engineer", desc="Build REST API integrations between our SaaS platform and customer CRMs."))
         self.assertTrue(v.accept, v.reject_reason)
 
+    def test_pharma_production_qa_rejected(self):
+        # Peer Pharm (Dec 2026): GMP quality of production batches, not software QA
+        desc = ("Ensure compliance with GMP requirements, SOPs and work instructions.\n"
+                "Review production documentation and batch records.\nPerform in-process quality checks and line clearance.")
+        v = self.c.classify(J("Quality Assurance Specialist", desc=desc))
+        self.assertEqual((v.accept, v.reject_reason), (False, "hardware/electronics role"))
+        v = self.c.classify(J("Quality Assurance Specialist", desc="Test our web application with Playwright. 1 year of experience in QA."))
+        self.assertTrue(v.accept, v.reject_reason)
+
     def test_frontend_included(self):
         for t in ["Junior Frontend Developer", "Angular Developer", "Junior React Engineer",
                   "Junior Full Stack Developer (Frontend focus)"]:

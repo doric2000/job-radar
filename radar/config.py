@@ -200,6 +200,8 @@ DEFAULTS: dict = {
             # QA of medical devices, drugs and food is product quality, not software (Medinol, SK Pharma 👎)
             r"medical\s+devices?", r"\bfda\b", r"iso[\s-]?13485", r"\bgmp\b", r"\bcapa\b", r"pharma", r"clinical",
             r"\bfood\b", r"raw\s+materials?", r"production\s+line", r"\bmanufacturing\s+(process|floor|line)",
+            # GMP production QA: Peer Pharm "Quality Assurance Specialist" (Dec 2026) matched only "GMP"
+            r"batch\s+records?", r"line\s+clearance",
         ],
         # A bare "Research Analyst" is usually market/finance research; it passes the title stage and is
         # kept only when the description is about security (Upwind's entry-level Research Analyst)
