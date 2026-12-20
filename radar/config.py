@@ -60,6 +60,10 @@ DEFAULTS: dict = {
             r"מייש[מם](?:[./]?ת)?\s+(?:פתרונות\s+)?(?:ai|בינה\s+מלאכותית)(?![a-z])",
             # any AI/LLM/agent role title: "AI Productivity Engineer", "AI Automation Developer", "LLM Agents Engineer"
             r"\b(?:ai|llm|genai|gen[\s-]?ai|agentic|artificial\s+intelligence)\b[\w\s&/,.-]{0,30}\b(?:engineer|developer|specialist)\b",
+            # "Junior AI Builder" (NoTraffic, Dec 2026: backend development with AI coding tools). Only as the leading role:
+            # "Content and AI Builder" and "AI Builder - Social Media Owner" are content / marketing jobs
+            r"^\W*(?:(?:junior|jr\.?|graduate|entry[\s-]?level|associate)\s+)?(?:agentic\s+)?ai\s+(?:software\s+)?builder\b"
+            r"(?!.*\b(?:social|content|growth|sales|marketing|enablement|strategy|design(?:er)?|finance|hr)\b)",
             # DevOps / cloud (also misspelled "Devope" / "Dev Ops": LSports, Nov 2026)
             r"\bdev[\s-]?op(e|p)?s?\b", r"\bcloud\s+(engineer|developer|specialist)", r"\bsre\b", r"site\s+reliability",
             # QA / test automation (software only: industrial "automation engineer" and silicon validation are not)

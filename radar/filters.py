@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 36
+FILTERS_VERSION = 37
+# v37: "(Junior) AI Builder" titles (software development with AI tools), not content / marketing ones
 # v36: a title that is only "Development", decided by the description; "5 years as security architect" counts as required years;
 # "Team Leader", physical-security and systems-analyst ads rejected
 # v35: Hebrew "מיישם/ת AI" (AI implementation) titles; "Product Owner", plural "Experts" and misspelled "אריכטקט" rejected

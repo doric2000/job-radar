@@ -373,6 +373,14 @@ class TestClassifier(unittest.TestCase):
             self.assertFalse(self.c.stage1(J(t)).accept, t)
         self.assertTrue(self.c.stage1(J("Network Security Researcher")).accept)
 
+    def test_ai_builder_titles(self):
+        for t in ["Junior AI Builder", "AI Builder", "AI Builder (Junior)"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+        for t in ["Content and AI Builder", "AI Builder - Social Media Owner (Strategy + Execution)",
+                  "Customer Enablement AI Builder", "AI Builder - Senior Software Engineer",
+                  "Marketing AI Builder (Junior), Performance Marketing"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+
     def test_hardware_system_engineer_rejected(self):
         desc = "System engineering for naval electronic warfare suites: antenna arrays, RF receivers and airborne sensors."
         v = self.c.classify(J("System Engineer - Naval Systems", desc=desc))

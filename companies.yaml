@@ -393,3 +393,4 @@
 - {name: "PointFive", domain: pointfive.co, cat: tech, tier: 2, ats: ashby, token: pointfive}   # added 2026-12-20
 - {name: "Cribl", domain: cribl.io, cat: tech, tier: 2, ats: ashby, token: cribl}   # added 2026-12-20
 - {name: "OnTarget", domain: ontargetcommunication.com, cat: tech, tier: 2, ats: recruitee, token: ontarget}   # recruiter; added 2026-12-20
+- {name: "NoTraffic", domain: notraffic.com, cat: tech, tier: 1, ats: comeet, uid: "1A.00F", token: A1F46D91E5D46D9329B287C0287CA1FA1F}   # added 2026-12-20
