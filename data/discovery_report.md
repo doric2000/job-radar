@@ -83,74 +83,74 @@
 
 - ActiveFence: comeet `5D51D29347D2EA828D3347DBAA2EA85D522FE` jobs=37 israel=17
 - Apiiro: greenhouse `apiiro` jobs=4 israel=4
-- AppsFlyer: greenhouse `appsflyer` jobs=44 israel=23
-- Armis: smartrecruiters `ServiceNow` jobs=2 israel=0
+- AppsFlyer: greenhouse `appsflyer` jobs=50 israel=21
+- Armis: smartrecruiters `ServiceNow` jobs=1 israel=0
 - Axonius: greenhouse `axonius` jobs=19 israel=4
 - Backslash Security: comeet `89433783C0C22503378337889419BC33782AE4` jobs=3 israel=2
-- BrainPOP: greenhouse `brainpop` jobs=6 israel=0
-- Bringg: greenhouse `bringg` jobs=2 israel=0
-- Cato Networks: greenhouse `catonetworks` jobs=120 israel=45
+- BrainPOP: greenhouse `brainpop` jobs=5 israel=0
+- Bringg: greenhouse `bringg` jobs=4 israel=0
+- Cato Networks: greenhouse `catonetworks` jobs=114 israel=45
 - Ceragon: comeet `3D3131FF4C01AC57A61AC51E98131FF4C` jobs=24 israel=10
-- Checkmarx: comeet `C8320190002581902584B0708` jobs=8 israel=1
-- Cloudinary: lever `cloudinary` jobs=14 israel=6
-- Cognyte: comeet `2F9EDD2F92F911D61AC12F914CF11D62F9` jobs=38 israel=8
-- Connecteam: greenhouse `connecteam` jobs=88 israel=14
+- Checkmarx: comeet `C8320190002581902584B0708` jobs=7 israel=1
+- Cloudinary: lever `cloudinary` jobs=17 israel=7
+- Cognyte: comeet `2F9EDD2F92F911D61AC12F914CF11D62F9` jobs=32 israel=8
+- Connecteam: greenhouse `connecteam` jobs=81 israel=16
 - Cycode: comeet `8AD340E3CBB3CBB22B445680340E22B44568` jobs=7 israel=3
 - CyCognito: comeet `41A148210681CB61CB68341CB624EAC4E1482` jobs=0 israel=0
-- Cyera: comeet `7182A90154871823783FD838C031A802378` jobs=220 israel=25
-- Cymulate: greenhouse `cymulate` jobs=7 israel=2
-- Cynet: comeet `33D103133D19E8136E1D25103133D10311D25` jobs=11 israel=3
+- Cyera: comeet `7182A90154871823783FD838C031A802378` jobs=234 israel=24
+- Cymulate: greenhouse `cymulate` jobs=8 israel=2
+- Cynet: comeet `33D103133D19E8136E1D25103133D10311D25` jobs=14 israel=2
 - Entro Security: workday `sailpoint` jobs=1 israel=0
 - F5: workday `ffive` jobs=2 israel=1
-- Fireblocks: greenhouse `fireblocks` jobs=36 israel=6
-- Forter: greenhouse `forter` jobs=22 israel=6
+- Fireblocks: greenhouse `fireblocks` jobs=38 israel=6
+- Forter: greenhouse `forter` jobs=22 israel=5
 - Gambit Security: comeet `ABE4B3240742AF82AF860AE060AE2AF860AE` jobs=13 israel=1
-- Global-e: comeet `262988131015727264C41572E4C10AE10AE` jobs=33 israel=9
+- Global-e: comeet `262988131015727264C41572E4C10AE10AE` jobs=31 israel=8
 - Guardio: comeet `7502BE015F0249041D01D40EA03A801D40EA0` jobs=13 israel=13
 - Guardz: greenhouse `guardz` jobs=2 israel=0
 - Hub Security: comeet `70F2A5A152D70F70F316903F8770F3169` jobs=0 israel=0
-- Innoviz: comeet `25495012A0104C012A0104C6FCBA40` jobs=3 israel=1
-- JFrog: greenhouse `jfrog` jobs=86 israel=23
+- Innoviz: comeet `25495012A0104C012A0104C6FCBA40` jobs=5 israel=3
+- JFrog: greenhouse `jfrog` jobs=85 israel=22
 - Lightrun: greenhouse `lightrun` jobs=1 israel=1
-- Linx Security: comeet `99C434499C300C300C99C300C133839A84CE0` jobs=16 israel=6
+- Linx Security: comeet `99C434499C300C300C99C300C133839A84CE0` jobs=17 israel=6
 - Mend.io: ashby `mend-io` jobs=10 israel=5
-- Mitiga: comeet `62B250262B012811ED718AC128112813158` jobs=5 israel=2
+- Mitiga: comeet `62B250262B012811ED718AC128112813158` jobs=8 israel=2
 - Moon Active: ashby `moonactive` jobs=0 israel=0
 - Nagomi Security: comeet `98B42CD98B98B4C5855E3262C262C262C3942` jobs=5 israel=4
 - Ness Technologies: smartrecruiters `nesstechnologies` jobs=1 israel=1
-- NICE: greenhouse `nice` jobs=152 israel=14
+- NICE: greenhouse `nice` jobs=157 israel=18
 - Novee Security: comeet `AA84A983FF0002AA01FF8155035483FF0` jobs=10 israel=4
 - Oasis Security: greenhouse `oasissecurity` jobs=0 israel=0
-- Optimove: greenhouse `optimove` jobs=4 israel=2
-- Orca Security: greenhouse `orcasecurity` jobs=15 israel=3
+- Optimove: greenhouse `optimove` jobs=4 israel=1
+- Orca Security: greenhouse `orcasecurity` jobs=14 israel=2
 - Orchid Security: comeet `A4147C72904A41A410A41047C7A41` jobs=5 israel=0
-- Otorio: smartrecruiters `ServiceNow` jobs=2 israel=0
-- OX Security: comeet `8F635C447B035C42CCE2CCE23D83EBA35C48F6` jobs=28 israel=2
+- Otorio: smartrecruiters `ServiceNow` jobs=1 israel=0
+- OX Security: comeet `8F635C447B035C42CCE2CCE23D83EBA35C48F6` jobs=27 israel=2
 - Palo Alto Networks: workday `paloaltonetworks` jobs=106 israel=106
-- Panorays: comeet `79D2DAE1E7479D1E742DAE3CE802DAE1E74` jobs=7 israel=2
-- Payoneer: greenhouse `payoneer` jobs=93 israel=18
-- Quicklizard: comeet `9C4445C13881D4C1D4C445C57E43A98445C1388` jobs=5 israel=2
-- Reco: comeet `A3D47AB28F405C2505C2551E8333151E8` jobs=6 israel=1
-- Riskified: greenhouse `riskified` jobs=49 israel=21
-- SafeBreach: greenhouse `safebreach` jobs=6 israel=2
-- Salt Security: greenhouse `saltsecurity` jobs=16 israel=3
+- Panorays: comeet `79D2DAE1E7479D1E742DAE3CE802DAE1E74` jobs=5 israel=1
+- Payoneer: greenhouse `payoneer` jobs=97 israel=20
+- Quicklizard: comeet `9C4445C13881D4C1D4C445C57E43A98445C1388` jobs=5 israel=3
+- Reco: comeet `A3D47AB28F405C2505C2551E8333151E8` jobs=3 israel=0
+- Riskified: greenhouse `riskified` jobs=52 israel=21
+- SafeBreach: greenhouse `safebreach` jobs=7 israel=3
+- Salt Security: greenhouse `saltsecurity` jobs=15 israel=3
 - SecondNature: comeet `AFC4CE44CE4AFC20F4AFC36EC57E057E057E0` jobs=1 israel=1
-- Semperis: ashby `semperis` jobs=30 israel=8
-- SentinelOne: greenhouse `sentinellabs` jobs=186 israel=16
-- Similarweb: greenhouse `similarweb` jobs=47 israel=16
+- Semperis: ashby `semperis` jobs=21 israel=7
+- SentinelOne: greenhouse `sentinellabs` jobs=164 israel=15
+- Similarweb: greenhouse `similarweb` jobs=40 israel=15
 - Sisense: ashby `sisense` jobs=3 israel=1
-- Snyk: ashby `snyk` jobs=36 israel=1
-- Sweet Security: greenhouse `sweetsecurity` jobs=8 israel=3
-- Taboola: greenhouse `taboola` jobs=23 israel=5
-- Tipalti: greenhouse `tipaltisolutions` jobs=9 israel=4
+- Snyk: ashby `snyk` jobs=37 israel=1
+- Sweet Security: greenhouse `sweetsecurity` jobs=7 israel=3
+- Taboola: greenhouse `taboola` jobs=29 israel=6
+- Tipalti: greenhouse `tipaltisolutions` jobs=12 israel=6
 - Token Security: greenhouse `tokensecurity` jobs=5 israel=3
-- Torq: greenhouse `torq` jobs=37 israel=2
-- Transmit Security: greenhouse `transmitsecurity` jobs=12 israel=7
-- Unframe: greenhouse `unframe` jobs=31 israel=9
-- Verint: ashby `verint` jobs=34 israel=0
-- Via: greenhouse `via` jobs=180 israel=20
-- Wiz: greenhouse `wizinc` jobs=86 israel=28
-- Yotpo: greenhouse `yotpo` jobs=7 israel=5
-- Zafran: ashby `zafran-security` jobs=26 israel=10
-- Zenity: comeet `9103660519012202D5024401B3091024403660` jobs=34 israel=11
-- Zero Networks: comeet `93F40B9001BBD49F824FC49F824FC377A` jobs=14 israel=8
+- Torq: greenhouse `torq` jobs=43 israel=3
+- Transmit Security: greenhouse `transmitsecurity` jobs=14 israel=9
+- Unframe: greenhouse `unframe` jobs=30 israel=6
+- Verint: ashby `verint` jobs=42 israel=0
+- Via: greenhouse `via` jobs=181 israel=24
+- Wiz: greenhouse `wizinc` jobs=84 israel=30
+- Yotpo: greenhouse `yotpo` jobs=6 israel=4
+- Zafran: ashby `zafran-security` jobs=28 israel=11
+- Zenity: comeet `9103660519012202D5024401B3091024403660` jobs=28 israel=9
+- Zero Networks: comeet `93F40B9001BBD49F824FC49F824FC377A` jobs=12 israel=7
