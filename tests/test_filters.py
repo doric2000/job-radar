@@ -411,6 +411,19 @@ class TestClassifier(unittest.TestCase):
         v = self.c.classify(J("Quality Assurance Specialist", desc="Test our web application with Playwright. 1 year of experience in QA."))
         self.assertTrue(v.accept, v.reject_reason)
 
+    def test_dec_21_review(self):
+        # Mertens (Dec 2026): networking + firewall administration under a "network & security" title
+        for t in ["Network & Information Security Specialist (37971)", "Network and Cyber Security Specialist  (37081)",
+                  "Network & Security Engineer"]:
+            self.assertFalse(self.c.classify(J(t, desc="Check Point, Fortinet, VPN. 1 year of experience.")).accept, t)
+        self.assertTrue(self.c.stage1(J("Network Security Researcher")).accept)
+        # Stratasys "Testing Engineer-temp": physical test rigs
+        desc = ("Define and execute test plans for subsystems and integrated systems.\n"
+                "Design and build jigs and test benches to support testing and reliability experiments.\n"
+                "Engineering or Practical Engineering degree.")
+        v = self.c.classify(J("Testing Engineer-temp", desc=desc))
+        self.assertEqual((v.accept, v.reject_reason), (False, "hardware/electronics role"))
+
     def test_frontend_included(self):
         for t in ["Junior Frontend Developer", "Angular Developer", "Junior React Engineer",
                   "Junior Full Stack Developer (Frontend focus)"]:

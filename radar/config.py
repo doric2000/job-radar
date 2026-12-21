@@ -202,6 +202,8 @@ DEFAULTS: dict = {
             r"\bfood\b", r"raw\s+materials?", r"production\s+line", r"\bmanufacturing\s+(process|floor|line)",
             # GMP production QA: Peer Pharm "Quality Assurance Specialist" (Dec 2026) matched only "GMP"
             r"batch\s+records?", r"line\s+clearance",
+            # test rigs for physical products: Stratasys "Testing Engineer-temp" (Dec 2026, 3D printers: jigs, test benches)
+            r"\bjigs?\b", r"test\s+benches", r"reliability\s+experiments?",
         ],
         # A bare "Research Analyst" is usually market/finance research; it passes the title stage and is
         # kept only when the description is about security (Upwind's entry-level Research Analyst)
@@ -289,7 +291,9 @@ DEFAULTS: dict = {
             r"\bnetwork(ing)?\s+(engineer|administrator|admin|specialist|technician)", r"תקשורת",
             # 👎 on every one so far: "Network Security Engineer" (firewall administration, 2/2), consultants
             # (security / implementation / offensive consultant, 6/6), administrators (Kyndryl network & security)
-            r"network\s+security\s+(engineer|administrator|specialist)", r"\bconsultant\b", r"administrator",
+            # also "Network & Information Security Specialist", "Network and Cyber Security Specialist" (Mertens, Dec 2026:
+            # 70% networking, Check Point / Fortinet administration)
+            r"network\s+(?:(?:&|and|/)\s+)?(?:(?:information|info|cyber)\s+)?security\s+(engineer|administrator|specialist)", r"\bconsultant\b", r"administrator",
             # "GIS Training & Implementation Specialist"; "Software Engineer (AI Training)" still passes (liked Alignerr roles)
             r"\btraining\b",
             # Howden "Cyber Claims Executive" (insurance); "Claims Automation Developer" still passes
