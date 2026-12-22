@@ -206,6 +206,16 @@ class TestClassifier(unittest.TestCase):
         for title in ("מיישם/ת SAP", "מיישם/ת Salesforce עם ידע ב AI", "מיישם/ת מערכות CRM"):
             self.assertFalse(c.classify(J(title, desc=d)).accept, title)
 
+    def test_english_ai_implementer_titles(self):
+        c = Classifier(load_config(None))
+        d = "1+ years of hands-on experience building AI Agents and working with Microsoft Copilot - Must."
+        for title in ("Junior AI Implementer", "AI Implementer"):
+            v = c.classify(J(title, desc=d))
+            self.assertTrue(v.accept, title)
+            self.assertEqual(v.req_years, 1)
+        for title in ("Senior AI Implementer", "PLM (Siemens Teamcenter) Implementer", "Salesforce Implementer"):
+            self.assertFalse(c.classify(J(title, desc=d)).accept, title)
+
     def test_product_owner_experts_and_misspelled_architect_rejected(self):
         cfg = load_config(None)
         cfg["match"]["include_unspecified_experience"] = True

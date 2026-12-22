@@ -56,6 +56,8 @@ DEFAULTS: dict = {
             r"professional\s+services\s+(engineer|consultant|specialist)", r"(deployment|onboarding|technical\s+services)\s+engineer",
             r"\b(software|api|saas|data|cloud|platform|backend|crm|erp)\s+integration", r"implementation",
             r"\bai\s+(solutions?|engineer|developer|specialist|implementation)",
+            # "Junior AI Implementer" (Moveo Source, Dec 2026: building AI agents, 1+ year), the English "מיישם/ת AI"
+            r"\bai\s+implement[eo]r\b",
             # "מיישם/ת AI" (Matrix, Dec 2026: agents and automations, about a year of experience; also Elad, Yael Group)
             r"מייש[מם](?:[./]?ת)?\s+(?:פתרונות\s+)?(?:ai|בינה\s+מלאכותית)(?![a-z])",
             # any AI/LLM/agent role title: "AI Productivity Engineer", "AI Automation Developer", "LLM Agents Engineer"
