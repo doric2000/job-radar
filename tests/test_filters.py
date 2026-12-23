@@ -377,7 +377,7 @@ class TestClassifier(unittest.TestCase):
                   "Signal Processing & AI Engineer"]:
             self.assertFalse(self.c.stage1(J(t)).accept, t)
         self.assertTrue(self.c.stage1(J("Junior SOC Analyst")).accept)
-        for t in ["Junior Software Integrator", "SW Integrator"]:
+        for t in ["Junior Software Integrator", "SW Integrator", "Junior Release Integrator"]:
             self.assertTrue(self.c.stage1(J(t)).accept, t)
         for t in ["מומחה/ית תקשורת ואבטחת מידע", "Network Engineer"]:
             self.assertFalse(self.c.stage1(J(t)).accept, t)
@@ -773,6 +773,13 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         self.assertFalse(self.c.stage1(J("Regional Security Advisor")).accept)
         self.assertFalse(self.c.classify(J("Security Specialist", desc="Primary point of contact for all physical security issues")).accept)
         self.assertTrue(self.c.classify(J("Security Analyst", desc="SOC analyst, 1 year of experience. Data centers have physical security")).accept)
+
+    def test_physical_gsoc_operators_excluded(self):
+        # MAX Security, Dec 2026: protection services, not a cyber SOC
+        for t in ["Global Security Operations Center (GSOC) Operator", "GSOC Operator", "Global Security Operations Center Operator"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+        for t in ["Security Operations Center Analyst", "SOC Operator", "GSOC Cyber Analyst"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
 
     def test_systems_analyst_ad_under_another_title(self):
         # Blue-Premium "Software Engineer": the text hires a Siebel CRM systems analyst
