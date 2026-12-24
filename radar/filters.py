@@ -16,7 +16,8 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 40
+FILTERS_VERSION = 41
+# v41: "5+ years managing ..." counts; "this is a very senior ... role" and Hebrew pharma QA rejected (stricter only)
 # v40: "Release Integrator" titles (software releases); physical-security GSOC operators excluded
 # v39: English "AI Implementer" titles (like the Hebrew "מיישם/ת AI")
 # v38: "Network & Information/Cyber Security Specialist" titles excluded; jigs / test benches count as hardware
@@ -50,7 +51,7 @@ FILTERS_VERSION = 40
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"^role excluded: integrator$"
+RECHECK_NOTES = r"(?!)"  # v41 only rejects more, so nothing to re-check
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 
@@ -175,7 +176,9 @@ _EXP_CONTEXT = re.compile(
     # "3+ years in", and ranges / "yrs": CommIT's "3–5 yrs in security operations"
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:of|in)\s+(?!business\b|the\s+(?:market|business)\b)|"
     # the verb stands in for "experience": "5+ years shipping production software" (Stealth Startup 👎, Dec 2026)
-    r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:shipping|writing|designing|coding|programming|engineering|operating|deploying|implementing)\b|"
+    r"\d\s*(?:\+|[-–—]\s*\d{1,2})\s*(?:years?|yrs?)\s+(?:shipping|writing|designing|coding|programming|engineering|operating|deploying|implementing|"
+    # "5+ years managing and configuring switches" (Comblack 👎, Dec 2026)
+    r"managing|configuring|maintaining|administering)\b|"
     # "at least 5 years as security architect" (Security Architecture Team Leader, Dec 2026)
     r"\d\s*(?:\+|[-–—]\s*\d{1,2})?\s*(?:years?|yrs?)\s+as\s+(?!a\s+(?:company|market|global|leading|leader)\b)|"
     r"\d\s*\+\s*years?\s+of|years?\s+of\s+(?:software|engineering|programming|coding|professional|industry|relevant|practical)",

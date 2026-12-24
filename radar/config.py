@@ -207,6 +207,8 @@ DEFAULTS: dict = {
             r"\bfood\b", r"raw\s+materials?", r"production\s+line", r"\bmanufacturing\s+(process|floor|line)",
             # GMP production QA: Peer Pharm "Quality Assurance Specialist" (Dec 2026) matched only "GMP"
             r"batch\s+records?", r"line\s+clearance",
+            # the same in Hebrew: Nisha "אחראי.ת אבטחת איכות/ QA Specialist" (Dec 2026, EU-GMP) matched only "GMP"
+            r"פרמצבט", r"מכשור\s+רפואי", r"ביוטכנולוגי",
             # test rigs for physical products: Stratasys "Testing Engineer-temp" (Dec 2026, 3D printers: jigs, test benches)
             r"\bjigs?\b", r"test\s+benches", r"reliability\s+experiments?",
         ],
@@ -267,6 +269,8 @@ DEFAULTS: dict = {
             # adjectives first: "seeking a passionate and experienced Software Engineer" (PTC, Dec 2026); not "a junior or experienced"
             r"(looking\s+for|seeking|hiring|searching\s+for|in\s+search\s+of)\s+an?\s+"
             r"(?:(?!junior|entry|mid\b|graduate|less)[a-z-]+(?:,\s*(?:and\s+)?|\s+(?:and|&)\s+)){1,3}(highly\s+|very\s+)?(experienced|senior|seasoned)\b",
+            # "This is a very senior, hands-on individual contributor opportunity" (Chargeflow, Dec 2026)
+            r"\bthis\s+is\s+an?\s+(?:very\s+|highly\s+)?senior\b",
             r"(דרוש|מחפשים|מגייסים|מחפשת|מגייסת)[^.\n]{0,25}(מנוסה|מנוסים|בכיר|בכירה)",
         ],
         # freelance / hourly consulting is not a job; "contract role" stays (two liked Alignerr roles were contracts)
@@ -298,7 +302,9 @@ DEFAULTS: dict = {
             # (security / implementation / offensive consultant, 6/6), administrators (Kyndryl network & security)
             # also "Network & Information Security Specialist", "Network and Cyber Security Specialist" (Mertens, Dec 2026:
             # 70% networking, Check Point / Fortinet administration)
-            r"network\s+(?:(?:&|and|/)\s+)?(?:(?:information|info|cyber)\s+)?security\s+(engineer|administrator|specialist)", r"\bconsultant\b", r"administrator",
+            r"network\s+(?:(?:&|and|/)\s+)?(?:(?:information|info|cyber)\s+)?security\s+(engineer|administrator|specialist)",
+            # the same title without a role word: "Network and Information Security - 26488" 👎 (Comblack, Dec 2026)
+            r"network\s+(?:&|and)\s+(?:information|info|cyber)\s+security\W*\d*\W*$", r"\bconsultant\b", r"administrator",
             # "GIS Training & Implementation Specialist"; "Software Engineer (AI Training)" still passes (liked Alignerr roles)
             r"\btraining\b",
             # Howden "Cyber Claims Executive" (insurance); "Claims Automation Developer" still passes

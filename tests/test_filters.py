@@ -792,3 +792,23 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         self.assertTrue(self.c.classify(J("Development", desc="Strong software development and programming skills. 1 year of experience")).accept)
         self.assertFalse(self.c.classify(J("Development", desc="Raise donations and grow partnerships for the museum")).accept)
         self.assertFalse(self.c.stage1(J("Business Development")).accept)
+
+    def test_years_managing(self):
+        # Comblack "Network and Information Security" 👎 went out as "no years stated"
+        self.assertEqual(extract_experience("5+ years managing and configuring switches and routers (Cisco advantage) – Mandatory.")[0], 5)
+        self.assertIsNone(extract_experience("3+ years managing cloud environments is an advantage")[0])
+        for title in ["Network and Information Security - 26488", "Network & Cyber Security"]:
+            self.assertFalse(self.c.stage1(J(title)).accept, title)
+        for title in ["Network Security Researcher", "Software Developer, Network and Information Security"]:
+            self.assertTrue(self.c.stage1(J(title)).accept, title)
+
+    def test_posting_that_calls_itself_senior(self):
+        # Chargeflow "Software Engineer (AI-Native)"
+        self.assertFalse(self.c.classify(J("Software Engineer", desc="This is a very senior, hands-on individual contributor opportunity.")).accept)
+        self.assertTrue(self.c.classify(J("Software Engineer", desc="This is a role where you work with senior engineers. 1 year of experience")).accept)
+
+    def test_hebrew_pharma_quality_assurance_rejected(self):
+        # Nisha "QA Specialist": EU-GMP product quality
+        d = "ניסיון של לפחות שנתיים באיכות בתעשיות פרמצבטיות, מכשור רפואי - חובה\nהיכרות עם תקני איכות: EU-GMP"
+        self.assertFalse(self.c.classify(J("אחראי.ת אבטחת איכות/ QA Specialist", desc=d)).accept)
+        self.assertTrue(self.c.classify(J("QA Engineer", desc="בדיקות תוכנה למכשור רפואי, שנת ניסיון")).accept)
