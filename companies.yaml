@@ -394,3 +394,10 @@
 - {name: "Cribl", domain: cribl.io, cat: tech, tier: 2, ats: ashby, token: cribl}   # added 2026-12-20
 - {name: "OnTarget", domain: ontargetcommunication.com, cat: tech, tier: 2, ats: recruitee, token: ontarget}   # recruiter; added 2026-12-20
 - {name: "NoTraffic", domain: notraffic.com, cat: tech, tier: 1, ats: comeet, uid: "1A.00F", token: A1F46D91E5D46D9329B287C0287CA1FA1F}   # added 2026-12-20
+- {name: "Madlan", domain: madlan.co.il, cat: tech, tier: 2, ats: comeet, uid: "33.00F", token: 33F103B33F19F81D37CFC1D3716B916B9CFC}   # added 2026-12-28
+- {name: "Nuvoton", domain: nuvoton.com, cat: tech, tier: 2, ats: comeet, uid: "51.00F", token: 15F57C6DB15FAF8C5757CAF841D6DB}   # added 2026-12-28
+- {name: "AI21", domain: ai21.com, cat: tech, tier: 2, ats: comeet, uid: "E6.001", token: 6E12946DC230276E13DE93708294637083708}   # added 2026-12-28
+- {name: "NextTA", cat: tech, tier: 2, ats: comeet, uid: "5A.006", token: A56485A295833AE3E0401F022958A562958}   # recruiter; added 2026-12-28
+- {name: "Sunbit", domain: sunbit.com, cat: tech, tier: 2, ats: comeet, uid: "37.001", token: 7312B261593159323F540B91CC4E627313257}   # added 2026-12-28
+- {name: "4M Analytics", domain: 4manalytics.com, cat: tech, tier: 2, ats: ashby, token: 4M}   # added 2026-12-28
+- {name: "Huskeys", domain: huskeys.io, cat: cyber, tier: 2, ats: ashby, token: huskeys}   # added 2026-12-28
