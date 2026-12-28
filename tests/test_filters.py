@@ -571,6 +571,22 @@ class TestClassifier(unittest.TestCase):
         v = self.c.classify(J("Software Engineer", level="Mid-Senior level", desc="1 year"))
         self.assertFalse(v.accept)
 
+    def test_monitoring_engineer_decided_by_description(self):
+        # Akita "Monitoring Engineer" (Dec 2026 miss): SIEM engineering, 1-2 years
+        d = "Design and maintain SIEM solutions.\nAt least 1-2 years of hands-on experience in SIEM engineering or security monitoring"
+        self.assertTrue(self.c.classify(J("Monitoring Engineer", desc=d)).accept)
+        self.assertFalse(self.c.classify(J("Monitoring Engineer", desc="NOC shifts, network security and server uptime. 1 year of experience")).accept)
+        self.assertFalse(self.c.stage1(J("Fraud Monitoring Analyst")).accept)
+
+    def test_dec_28_review_rejections(self):
+        for t in ["ראש/ת צוות SOC", "דרוש/ה ראש/ת תחום אבטחת איכות, בקרות וסיכונים", "ראש/ראשת צוות חוקרי סייבר", "ראש.ת צוות סייבר",
+                  "מפתח/ת קובול AS400", "Cyber Security Risk Analyst 22412", "IT & Security Engineer (AI-Driven)",
+                  "Contact Center Systems Analyst & Implementation Specialist (38255)"]:
+            self.assertFalse(self.c.stage1(J(t)).accept, t)
+        for t in ["חוקר/ת סייבר", "SOC Analyst", "Security Systems Analyst", "Cyber Security Analyst", "IT & Junior DevOps Engineer",
+                  "Junior IT & AI Automation Developer", "מפתח/ת Full Stack"]:
+            self.assertTrue(self.c.stage1(J(t)).accept, t)
+
 
 if __name__ == "__main__":
     unittest.main()

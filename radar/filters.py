@@ -16,7 +16,9 @@ from .models import Job, Verdict
 
 # Bump when the match rules change: the next scan then re-evaluates jobs rejected in the last 72h
 # whose reject note matches RECHECK_NOTES (the rejections the change can flip).
-FILTERS_VERSION = 41
+FILTERS_VERSION = 42
+# v42: "Monitoring Engineer" titles about SIEM / SOC; "ראש/ת צוות" / "ראש/ת תחום", Hebrew COBOL, cyber security risk analysts,
+# systems analysts and "IT & Security Engineer" rejected
 # v41: "5+ years managing ..." counts; "this is a very senior ... role" and Hebrew pharma QA rejected (stricter only)
 # v40: "Release Integrator" titles (software releases); physical-security GSOC operators excluded
 # v39: English "AI Implementer" titles (like the Hebrew "מיישם/ת AI")
@@ -51,7 +53,7 @@ FILTERS_VERSION = 41
 # v14: bare "Automation Engineer" by description, SOAR, App Sec, Hebrew penetration testing, mobile security research
 # v15: "Full-time or Student" and "Junior / Student" titles are open to graduates
 # v26: Hebrew "מהנדס/ת בדיקות תוכנה / אוטומטיות" (software test engineer) titles
-RECHECK_NOTES = r"(?!)"  # v41 only rejects more, so nothing to re-check
+RECHECK_NOTES = r"^title not in role families$"  # v42: "Monitoring Engineer"
 # No posting asks for more than this; a larger number next to "experience" describes the company
 MAX_PLAUSIBLE_YEARS = 15
 
@@ -404,6 +406,8 @@ class Classifier:
         self.auto_titles = _compile(m["automation_titles"])
         self.auto_desc = _compile(m["automation_desc_signals"])
         self.auto_desc_exc = _compile(m["automation_desc_exclude"])
+        self.mon_titles = _compile(m["monitoring_titles"])
+        self.mon_desc = _compile(m["monitoring_desc_signals"])
         self.jr_generic = _compile(m["junior_generic_titles"])
         self.jr_generic_desc = _compile(m["junior_generic_desc_signals"])
         self.senior_desc = _compile(m["senior_desc_signals"])
@@ -424,7 +428,7 @@ class Classifier:
             return Verdict(False, reject_reason=f"role excluded: {hit}", stage=1)
         if (hit := _any(self.role_exc_soft, t)) and not _any(self.role_core, t):
             return Verdict(False, reject_reason=f"role excluded: {hit}", stage=1)
-        if not _any(self.role_inc, t) and not _any(self.ambiguous, t) and not _any(self.auto_titles, t)                 and not _any(self.jr_generic, t):
+        if not _any(self.role_inc, t) and not _any(self.ambiguous, t) and not _any(self.auto_titles, t)                 and not _any(self.jr_generic, t) and not _any(self.mon_titles, t):
             return Verdict(False, reject_reason="title not in role families", stage=1)
         entry_hit = _any(self.entry, t)
         intern_hit = _any(self.intern, t)
@@ -470,6 +474,8 @@ class Classifier:
         if not _any(self.role_inc, t):
             if _any(self.auto_titles, t):
                 fits = _any(self.auto_desc, desc) and not _any(self.auto_desc_exc, desc)
+            elif _any(self.mon_titles, t):
+                fits = _any(self.mon_desc, desc)
             elif _any(self.jr_generic, t) and not _any(self.ambiguous, t):
                 fits = bool(_any(self.jr_generic_desc, desc)) and sum(1 for rx in self.hw_desc if rx.search(desc)) < 2
             else:

@@ -125,7 +125,7 @@ DEFAULTS: dict = {
             r"אינטגרטור", r"אלקטרוניקה", r"חשמל", r"הדרכה",
             # platform-specific enterprise roles (not general software engineering; Dynamics/COBOL got 👎)
             r"salesforce", r"\bsap\b", r"\babap\b", r"\berp\b", r"dynamics", r"copilot\s+studio", r"power\s+(apps|platform|automate|bi)",
-            r"servicenow", r"\bpriority\b", r"sharepoint", r"outsystems", r"\brpg\b", r"cobol", r"magento", r"oracle\s+forms",
+            r"servicenow", r"\bpriority\b", r"sharepoint", r"outsystems", r"\brpg\b", r"cobol", r"קובול", r"magento", r"oracle\s+forms",
             r"wordpress",
             # 👎 Oct 2026: lecturer at Shenkar, CNC programmer, BI developer (data), propulsion (aerospace hardware)
             r"lectur", r"מרצה", r"\bcnc\b", r"numerical\s+control", r"propulsion",
@@ -166,7 +166,10 @@ DEFAULTS: dict = {
             r"ניהול\s+סיכונ", r"סיכוני\s+סייבר",
             # the same in English (Log-On "Cyber Risk Management Specialist", "Third Party Cyber Risk Specialist",
             # "Information Security Governance Specialist", Dec 2026: policy writing / risk surveys, 3+ years)
-            r"cyber\s+risk", r"risk\s+management", r"third[\s-]party\s+risk", r"\bgovernance\b",
+            r"cyber\s+risk",
+            # Logica-IT "Cyber Security Risk Analyst" (Dec 2026: GRC, ISO 27001 reviews); "... Risk Assessor" stays
+            r"cyber\s*security\s+risk\s+(?:management|analyst|specialist)",
+            r"risk\s+management", r"third[\s-]party\s+risk", r"\bgovernance\b",
             r"^(?!.*junior).*\bmid[\s-]?level",
             # venture-capital investment roles (Team8 "AI-Native VC Associate, Cybersecurity & AI Infrastructure",
             # Dec 2026: passed on "cyber"); "VC++" is not excluded
@@ -219,6 +222,10 @@ DEFAULTS: dict = {
         # industrial automation, so the description decides
         # Hebrew "מהנדס/ת אוטומציה" too (Comblack test-automation posts for a defense client, Nov 2026)
         "automation_titles": [r"\bautomation\s+engineer", r"מהנדס[./]?ת?\s+אוטומציה"],
+        # Bare "Monitoring Engineer": Akita's builds SIEM / SOC detection (1-2 years, Dec 2026 miss), others are NOC / IT
+        # monitoring, so it passes only when the description is about a SIEM or a SOC
+        "monitoring_titles": [r"^\W*(?:junior\s+)?monitoring\s+engineer\b"],
+        "monitoring_desc_signals": [r"\bsiem\b", r"\bsoc\b", r"detection\s+engineering"],
         "automation_desc_signals": [
             r"selenium", r"playwright", r"cypress", r"appium", r"pytest", r"\bpython\b", r"\bjava\b", r"javascript", r"typescript",
             r"\bc#", r"\bgolang\b", r"ci/cd", r"jenkins", r"terraform", r"ansible", r"rest\s+api", r"\bqa\b",
@@ -296,6 +303,11 @@ DEFAULTS: dict = {
             # mobile-only; "QA Engineer – Web & Mobile" (Dec 2026) is not
             r"(?<!web & )(?<!web and )(?<!web/)(?<!web / )\bmobile\b(?!\s*(?:&|and|/)\s*web\b)",
             r"manual\s+(qa|test)",
+            # Mertens "Contact Center Systems Analyst & Implementation Specialist" (Dec 2026): systems analysis, passed on
+            # "implementation"; security analysts ("Security Systems Analyst") still pass
+            r"^(?!.*(?:secur|cyber|\bsoc\b)).*\bsystems?\s+analyst",
+            # Chargeflow "IT & Security Engineer" (Dec 2026): runs the company's IT (laptops, accounts, support)
+            r"^\W*it\s*(?:&|and)\s*security\s+(?:engineer|specialist)",
             # network administration (switches/routers) is IT, not software
             r"\bnetwork(ing)?\s+(engineer|administrator|admin|specialist|technician)", r"תקשורת",
             # 👎 on every one so far: "Network Security Engineer" (firewall administration, 2/2), consultants
@@ -325,7 +337,9 @@ DEFAULTS: dict = {
             r"\bsenior\b", r"\bsr\b\.?", r"\bstaff\b", r"\bprincipal\b", r"\blead\b", r"\bhead\b",
             r"\bteam\s+leader\b", r"\bdirector\b", r"\bvp\b", r"vice\s+president", r"\bchief\b", r"\bmanager\b", r"\barchitect\b",
             r"\bdistinguished\b", r"\bfellow\b", r"\bexperienced\b", r"\bexperts?\b", r"\bfounding\b", r"\biii\b", r"\biv\b", r"\blevel\s*[3-9]\b", r"\bl[4-9]\b",
-            r"בכיר", r"בכירה", r"ראש\s+צוות", r"מנהל", r"מנהלת", r"א(?:רכי|ריכ)טקט",  # also the misspelled "אריכטקט" (ONE, Matrix, Dec 2026)
+            r"בכיר", r"בכירה", r"ראש\s+צוות",
+            # "ראש/ת צוות SOC" (Logica IT), "ראש/ת תחום אבטחת איכות" (Matrix, Dec 2026), "ראש/ראשת צוות"
+            r"ראש[./](?:ת|ראשת)\s+(?:צוות|תחום)", r"מנהל", r"מנהלת", r"א(?:רכי|ריכ)טקט",  # also the misspelled "אריכטקט" (ONE, Matrix, Dec 2026)
             r"מנוס(ה|ים|ות)",
             # Hebrew for "Expert": 4 👎 and no 👍; Elbit's asks for a year as a cyber architect
             r"מומח(ה|ית|ים)",
