@@ -149,6 +149,13 @@ _EN_YEARS = re.compile(
     r"(?:years?|yrs?)\b",
     re.I,
 )
+# "5+ Software engineering experience building ..." (Millennium 👎, Dec 2026): the word "years" was left out
+_EN_BARE_YEARS = re.compile(
+    r"(?<![\w.])(?P<a>\d{1,2})\s*\+\s*(?:(?:of|in|professional|relevant|proven|practical|industry|work|hands[\s-]?on|software|"
+    r"backend|back[\s-]end|frontend|front[\s-]end|full[\s-]?stack|web|cloud|security|cyber|devops|qa|"
+    r"engineering|development|programming|coding)\s+){0,4}experience\b",
+    re.I,
+)
 _HE_NUM = r"\d{1,2}|שלוש|ארבע|חמש|שש|שבע|שמונה|תשע|עשר"
 # qualifiers that may sit between "ניסיון" and the number: "ניסיון של מעל 3 שנים", "ניסיון של כ-4 שנים"
 _HE_QUAL = r"(?:(?:מעל|לפחות|מינימום|יותר\s+מ[-־]?|כ[-־]?|בן|בת)\s*)*"
@@ -360,6 +367,8 @@ def extract_experience(text: str) -> tuple[Optional[int], str, list]:
                     # "up to 2 years" is a ceiling, not a requirement
                     continue
                 found.append((a, _is_optional(sent, m.start(), mode)))
+            for m in _EN_BARE_YEARS.finditer(sent):
+                found.append((int(m.group("a")), _is_optional(sent, m.start(), mode)))
             for m in _HE_YEARS.finditer(sent):
                 w = m.group("w") or m.group("w2")
                 a = (2 if w == "שנתיים" else 1) if w else _num(m.group("a") or m.group("c") or m.group("e") or m.group("f"))

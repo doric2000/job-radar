@@ -818,6 +818,16 @@ class TestRemoteCountryAndYearsOf(unittest.TestCase):
         for title in ["Network Security Researcher", "Software Developer, Network and Information Security"]:
             self.assertTrue(self.c.stage1(J(title)).accept, title)
 
+    def test_years_without_the_word_years(self):
+        # Millennium "Full-Stack AI Engineer" 👎 went out as "no years stated"
+        d = "5+ Software engineering experience building and supporting scalable, data-intensive applications"
+        self.assertEqual(extract_experience(d)[0], 5)
+        self.assertFalse(self.c.classify(J("Full-Stack AI Engineer", desc=d)).accept)
+        self.assertEqual(extract_experience("2+ hands-on experience with Python")[0], 2)
+        self.assertIsNone(extract_experience("5+ backend experience is an advantage")[0])
+        for text in ["Experience with Angular 15+", "Work with 10+ teams, experience with Git", "40+ industry experience"]:
+            self.assertIsNone(extract_experience(text)[0], text)
+
     def test_posting_that_calls_itself_senior(self):
         # Chargeflow "Software Engineer (AI-Native)"
         self.assertFalse(self.c.classify(J("Software Engineer", desc="This is a very senior, hands-on individual contributor opportunity.")).accept)
