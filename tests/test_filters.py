@@ -578,6 +578,21 @@ class TestClassifier(unittest.TestCase):
         self.assertFalse(self.c.classify(J("Monitoring Engineer", desc="NOC shifts, network security and server uptime. 1 year of experience")).accept)
         self.assertFalse(self.c.stage1(J("Fraud Monitoring Analyst")).accept)
 
+    def test_entry_level_embedded_engineer(self):
+        # RAD "Embedded Engineer (Entry Level) #1363" (Dec 2026 miss): embedded software in C / C++ on Linux
+        d = ("Develop embedded software in C and C++ for networking and communication systems.\nRequirements\n"
+             "B.Sc. in Electronics Engineering, Electrical Engineering or Computer Engineering.\n"
+             "0-4 years of software development experience in C/C++.")
+        v = self.c.classify(J("Embedded Engineer (Entry Level) #1363", desc=d))
+        self.assertTrue(v.accept)
+        self.assertEqual(v.tier, "A")
+        self.assertTrue(self.c.classify(J("Junior Embedded Engineer", desc=d)).accept)
+        # electronics work, and titles without an entry-level word, stay out
+        hw = "Design PCB schematics and debug boards with an oscilloscope. Python scripts for lab tests."
+        self.assertFalse(self.c.classify(J("Junior Embedded Engineer", desc=hw)).accept)
+        self.assertFalse(self.c.classify(J("Embedded Engineer", desc=d)).accept)
+        self.assertFalse(self.c.classify(J("Senior Embedded Engineer", desc=d)).accept)
+
     def test_dec_28_review_rejections(self):
         for t in ["ראש/ת צוות SOC", "דרוש/ה ראש/ת תחום אבטחת איכות, בקרות וסיכונים", "ראש/ראשת צוות חוקרי סייבר", "ראש.ת צוות סייבר",
                   "מפתח/ת קובול AS400", "Cyber Security Risk Analyst 22412", "IT & Security Engineer (AI-Driven)",

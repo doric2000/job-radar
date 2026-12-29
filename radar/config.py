@@ -238,6 +238,12 @@ DEFAULTS: dict = {
         "junior_generic_titles": [r"^\W*(junior|jr\.?|graduates?|new[\s-]?grads?|entry[\s-]?level)(\s*[-/–]\s*mid(\s*level)?)?\s+(engineer|developer)\b\W*$",
                                   # a title that is only "Development" (FAZE Security, offensive-security platform, Dec 2026)
                                   r"^\W*development\W*$"],
+        # RAD "Embedded Engineer (Entry Level) #1363" (C / C++ on Linux, 0-4 years, Dec 2026 miss): an explicit entry-level
+        # word is needed, and the description decides between software and electronics. Not hardware_desc_signals: an
+        # "Electrical Engineering" degree and "communication systems" are normal in embedded software posts
+        "embedded_titles": [r"^(?=.*\b(?:junior|jr|graduate|entry[\s-]?level)\b).*\bembedded\s+(?:systems?\s+)?engineer\b"],
+        "embedded_desc_signals": [r"embedded\s+software", r"software\s+(engineer|develop)", r"firmware\s+develop"],
+        "embedded_desc_exclude": [r"\bpcb\b", r"schematics?", r"solder", r"oscilloscope", r"board\s+design", r"\bfpga\b"],
         "junior_generic_desc_signals": [
             r"back[\s-]?end", r"front[\s-]?end", r"full[\s-]?stack", r"micro[\s-]?services?", r"\bapis?\b", r"software\s+(engineer|develop)",
             r"\bpython\b", r"\bjava\b", r"typescript", r"javascript", r"\bnode(\.?js)?\b", r"\bgolang\b", r"\bc#", r"\breact\b",
