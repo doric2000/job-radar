@@ -28,10 +28,11 @@ fi
 if [ -n "${GH_PUSH_TOKEN:-}" ]; then
   tmp=$(mktemp -d)
   cp "$DATA/state.json" "$tmp/state.json"
+  cp "$DATA/jobs.json" "$tmp/jobs.json" 2>/dev/null || true  # the public list of sent jobs
   (
     cd "$tmp"
     git init -q -b state
-    git -c user.name=job-radar -c user.email=job-radar@users.noreply.github.com add state.json
+    git -c user.name=job-radar -c user.email=job-radar@users.noreply.github.com add .
     git -c user.name=job-radar -c user.email=job-radar@users.noreply.github.com commit -qm "state $(date -u +%FT%TZ)"
     git push -q -f "https://x-access-token:${GH_PUSH_TOKEN}@github.com/doric2000/job-radar.git" state
     git rev-parse HEAD > "$DATA/synced"

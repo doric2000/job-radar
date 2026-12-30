@@ -9,6 +9,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import feedback
@@ -456,6 +457,14 @@ def healthcheck(radar: Radar, only: set[str] | None) -> int:
     return 1 if bad and not any(s["ok"] for s in stats.values()) else 0
 
 
+def save_files(state: State, path: str) -> None:
+    state.save(path)
+    try:
+        feedback.export_jobs(state.d["meta"], Path(path).with_name("jobs.json"))
+    except Exception as e:  # noqa: BLE001 - the export is an extra; it must never fail a scan
+        print(f"jobs.json not written: {e.__class__.__name__}: {e}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
@@ -503,14 +512,14 @@ def main(argv=None) -> int:
     if a.alert:
         print(f"alert: {radar.alert_jobs([x for x in a.alert.split(';') if x.strip()])} job(s) sent")
         if not a.dry_run:
-            state.save(a.state)
+            save_files(state, a.state)
         return 0
     if a.backlog:
         items = radar.backlog()
         radar.send_backlog(items)
         print(f"backlog: {len(items)} job(s)")
         if not a.dry_run:
-            state.save(a.state)
+            save_files(state, a.state)
         return 0
 
     run_index = int(time.time() // (60 * cfg["scan"]["run_interval_minutes"]))
@@ -522,7 +531,7 @@ def main(argv=None) -> int:
         print(f"  ! {name} (x{streak}): {err}")
     feedback.prune(state.d["meta"], radar.now)
     if not a.dry_run:
-        state.save(a.state)
+        save_files(state, a.state)
     return 0
 
 

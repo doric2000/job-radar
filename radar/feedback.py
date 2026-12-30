@@ -8,8 +8,13 @@ point at a specific alert are kept - never other messages or metadata such as na
 from __future__ import annotations
 
 import hashlib
+import html
+import json
+import re
 from datetime import datetime, timedelta
+from pathlib import Path
 
+from .filters import extract_requirements, extract_summary
 from .models import Job, Verdict
 from .state import iso
 
@@ -23,12 +28,35 @@ def sent_id(job: Job) -> str:
     return hashlib.sha1(f"{job.company_id}:{job.job_id}".encode()).hexdigest()[:10]
 
 
+# recruiters' contact details inside a job text: the exported file is public
+_CONTACT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![\d/])(?:\+?972[\s-]?|0)(?:\d[\s-]?){7,9}\d(?!\d)")
+
+
+def _public(lines: list) -> list:
+    return [_CONTACT.sub("[...]", html.unescape(x)) for x in lines]
+
+
 def record_sent(meta: dict, sid: str, job: Job, v: Verdict, message_id, now: datetime) -> None:
     meta.setdefault("sent", {})[sid] = {
         "ts": iso(now), "t": job.title[:90], "co": job.company[:40], "url": job.url, "src": job.source,
         "cid": job.company_id, "tier": v.tier, "why": "; ".join(v.reasons + v.warnings)[:160],
-        "years": v.req_years, "mid": message_id,
+        "years": v.req_years, "mid": message_id, "loc": job.location[:100],
+        "sum": _public(extract_summary(job.description)), "req": _public(extract_requirements(job.description)),
     }
+
+
+def export_jobs(meta: dict, path: str | Path) -> None:
+    """jobs.json: the alerts of the last KEEP_DAYS, newest first, under readable names, for other programs
+    (the state itself is megabytes of internal data). Alerts sent before Dec 30, 2026 have no location or text."""
+    jobs = [{
+        "id": sid, "title": s["t"], "company": s["co"], "location": s.get("loc"), "url": s["url"],
+        "sent_at": s["ts"], "tier": s["tier"], "years_required": s["years"], "match_reason": s["why"],
+        "source": s["src"], "summary": s.get("sum"), "requirements": s.get("req"),
+    } for sid, s in sorted(meta.get("sent", {}).items(), key=lambda x: (x[1]["ts"], x[0]), reverse=True)]
+    p = Path(path)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"jobs": jobs}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(p)
 
 
 def collect(meta: dict, tg, now: datetime) -> int:

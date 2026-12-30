@@ -65,11 +65,12 @@ jobs:
         run: |
           if [ -f state/state.json ] && ! cmp -s state/state.json state/state.before.json; then
             rm -rf /tmp/st && mkdir /tmp/st && cp state/state.json /tmp/st/state.json
+            cp state/jobs.json /tmp/st/jobs.json 2>/dev/null || true
             cd /tmp/st
             git init -q -b state
             git config user.name "job-radar"
             git config user.email "job-radar@users.noreply.github.com"
-            git add state.json
+            git add .
             git commit -qm "state $(date -u +%FT%TZ)"
             # GitHub sometimes answers a push with a transient 500 (2026-10-26): retry before failing the run
             for i in 1 2 3; do

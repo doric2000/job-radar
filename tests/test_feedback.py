@@ -1,12 +1,43 @@
+import json
+import tempfile
 import unittest
 from datetime import timedelta
+from pathlib import Path
 
 from radar import feedback
 from radar.config import load_config
 from radar.models import Job, Verdict
-from radar.run import Radar
+from radar.run import Radar, save_files
 from radar.state import State
 from tests.test_fetchers_and_run import COMPANY, GH_DETAIL, GH_LIST, NOW, FakeHttp
+
+
+class TestJobsExport(unittest.TestCase):
+    def test_export_has_location_and_text_without_contact_details(self):
+        desc = ("We build tools for developers.\nRequirements:\n- 1+ years of experience in Python\n"
+                "- 2 years experience, CV to dana.levi@example.com")
+        j = Job(company_id="x", company="X", job_id="1", title="Junior Dev", url="https://x.co/1",
+                location="Haifa, Israel", description=desc, source="linkedin")
+        # an alert recorded before the export existed: no location, no text
+        meta = {"sent": {"old": {"ts": "2026-01-01T00:00:00Z", "t": "Old", "co": "Y", "url": "u", "src": "s",
+                                 "cid": "y", "tier": "C", "why": "", "years": None, "mid": 1}}}
+        feedback.record_sent(meta, "new", j, Verdict(True, tier="A", req_years=1), 2, NOW)
+        with tempfile.TemporaryDirectory() as d:
+            save_files(State({"version": 1, "companies": {}, "meta": meta}), f"{d}/state.json")
+            raw = (Path(d) / "jobs.json").read_text(encoding="utf-8")
+        new, old = json.loads(raw)["jobs"]
+        self.assertEqual((new["title"], new["location"], new["years_required"]), ("Junior Dev", "Haifa, Israel", 1))
+        self.assertTrue(any("Python" in x for x in new["requirements"]))
+        self.assertNotIn("dana.levi", raw)
+        self.assertEqual((old["title"], old["location"], old["requirements"]), ("Old", None, None))
+
+    def test_contact_details_removed(self):
+        for x in ("CV to dana.levi@example.co.il", "call 054-123-4567", "call +972 54 123 4567", "טלפון 03-1234567"):
+            out = feedback._public([x])[0]
+            self.assertIn("[...]", out, x)
+            self.assertNotRegex(out, r"\d{3}|@")
+        for x in ("2025-2026 projects", "salary 10000-20000", "24/7 support, 0-2 years", "R&amp;D, TCP/IP, 100000 users"):
+            self.assertNotIn("[...]", feedback._public([x])[0], x)
 
 
 class FakeTg:
